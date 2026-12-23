@@ -1,0 +1,21 @@
+import QuaSAR
+
+#print axioms QuaSAR.exponential_prefix_oblivion
+#print axioms QuaSAR.prodDecay_le_pow
+#print axioms QuaSAR.affine_compose_assoc
+#print axioms QuaSAR.blockAffine_apply_eq_ssmRun
+#print axioms QuaSAR.telescoping_block_decomposition
+#print axioms QuaSAR.blockInnovation_distractor_invariance
+#print axioms QuaSAR.bidirectional_retention_lower_bound
+#print axioms QuaSAR.bidirectional_strictly_beats_causal_long_doc
+#print axioms QuaSAR.single_vector_cannot_separate_opposite_facets
+#print axioms QuaSAR.quasar_two_landmark_separates_opposite_facets
+#print axioms QuaSAR.single_vector_multitopic_capacity_ceiling
+#print axioms QuaSAR.quasar_k_landmark_multitopic_exact_recall
+#print axioms QuaSAR.chebyshev_monotone_sum_ineq
+#print axioms QuaSAR.qcsr_dominates_mean_pooling
+#print axioms QuaSAR.qcsr_bounded_by_upper
+#print axioms QuaSAR.needle_haystack_snr_dominance
+#print axioms QuaSAR.participationRatio_antitone
+#print axioms QuaSAR.participationRatio_eq_max_iff
+#print axioms QuaSAR.gershgorin_strict_pos_def
