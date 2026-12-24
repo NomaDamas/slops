@@ -157,3 +157,14 @@ python3 tests/test_quasar_math.py
 python3 tests/test_hybrid_math.py
 python3 experiments/run_hybrid_distill.py --device cuda:0 --stage1-steps 400 --stage2-steps 600 --multivec-steps 400 --seed 42
 ```
+
+---
+
+## 6. Critical Conclusion & Archive Note
+
+While this repository formally verifies **30 Lean 4 theorems** and demonstrates clean controlled gains for G&A head selection (Theorem 7), two-stage layer alignment (Theorem 10), and Multi-Vector LIMIT/ANDOR separation (Theorems 4 & 8), our honest empirical verdict is that **for $\le 16\text{K}$ text retrieval, there is currently no compelling practical reason to choose Mamba/BiMamba-2 over FlashAttention / ModernBERT-style Local+Global Attention + Multi-Vector/Sparse retrieval**:
+- Full-Attention Teacher (`55.15%` BEIR-3) still beats all distilled hybrids (`47.63%–49.81%`), and Flash/SDPA outperforms pure-PyTorch BiMamba-2 in latency and VRAM through 16K tokens.
+- Breaking `LIMIT`/`ANDOR` is driven by **Multi-Vector Late Interaction**, not the SSM backbone itself.
+- SSM retrieval remains promising only in narrower regimes: **64K–512K+ ultra-long documents with compiled Triton/CUDA SSM kernels**, or **append-only streaming agent memory** requiring $O(\Delta L)$ constant-state incremental updates.
+
+This repository is archived as a complete, reproducible record of the literature survey, Lean 4 formal proofs, PyTorch implementations, and controlled GPU experiments.

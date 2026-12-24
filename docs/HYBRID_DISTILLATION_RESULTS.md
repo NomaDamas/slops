@@ -100,3 +100,13 @@ Removing Stage 1 (`hybrid_ga_8pct_no_stage1`) while keeping identical 12 G&A hea
 Profiling 512 → 16,384 tokens on RTX PRO 6000 Blackwell (`d=384, 12 layers, 12 heads`):
 - `hybrid_ga_8pct` scales strictly linearly in peak VRAM (`273.8 MB` at 512 → `400.5 MB` at 4K → `821.2 MB` at 16K).
 - **Honest Implementation Caveat:** Because `mamba_ssm` / `fla` compiled Triton kernels are not installed in this environment, our pure-PyTorch `chunked_causal_ssd_scan` executes an explicit Python chunk loop (`451.9 ms` at 16K vs PyTorch C++/CUDA FlashAttention SDPA `90.8 ms`). Deploying fused Triton SSD kernels (`fla` / `mamba_ssm`) removes the Python loop overhead and realizes the proven `12×` quadratic FLOP reduction (**Theorem 9a**) in wall-clock latency at long sequence lengths (16K–128K+).
+
+---
+
+## 7. Critical Engineering Verdict (Archived Conclusion)
+
+Evaluating our own results without confirmation bias yields a clear, sober conclusion for practical retrieval engineering:
+1. **No Compelling Reason to Adopt Mamba for $\le 16\text{K}$ Text Retrieval:** Across BEIR ($\le 512$ tokens), accuracy rises monotonically with retained Attention (`0% 47.63% → 8.3% 48.68% → 16.7% 49.81% → 100% 55.15%`), while PyTorch Flash/SDPA Transformer beats our pure-PyTorch BiMamba-2 implementation in both speed (`90.8 ms` vs `451.9 ms`) and VRAM (`399 MB` vs `821 MB`) up to 16,384 tokens.
+2. **LIMIT & ANDOR Breakthrough Comes from Multi-Vector Late Interaction, Not Mamba:** Single-vector `hybrid_ga_8pct` collapses on `orionweller/LIMIT` (`6.92%` goldpool / `1.28%` 50K) just like single-vector Transformer; switching to Multi-Vector MaxSim drives the leap (`52.78%` / `70.06%`).
+3. **Uncontrolled Alternative Hypothesis for Oversmoothing Relief:** While `hybrid_ga_8pct_tok_maxsim` outperforms 100%-Attention `teacher_bge_tok_maxsim` on `LIMIT` (`+10.16 pts`) and `ANDOR` (`+7.81 pts`), a Sliding Window Local + Global Attention baseline (e.g., ModernBERT) was not tested and may achieve the same anti-oversmoothing benefit with superior accuracy and kernel maturity.
+4. **Narrow Remaining Niche for SSM Retrieval:** Adopting SSM/Mamba layers over ModernBERT-style Local+Global Attention is only justified at **64K–512K+ ultra-long contexts with compiled Triton/CUDA kernels (`fla`/`mamba_ssm`)** or **unidirectional streaming append-only agent memory** where fixed-state $O(\Delta L)$ incremental indexing is mandatory.
