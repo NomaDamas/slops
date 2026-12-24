@@ -19,3 +19,14 @@ import QuaSAR
 #print axioms QuaSAR.participationRatio_antitone
 #print axioms QuaSAR.participationRatio_eq_max_iff
 #print axioms QuaSAR.gershgorin_strict_pos_def
+#print axioms QuaSAR.ga_head_swap_strictly_reduces_error
+#print axioms QuaSAR.topk_ga_selection_optimal
+#print axioms QuaSAR.cauchy_schwarz_sq
+#print axioms QuaSAR.dot_distillation_perturbation_bound
+#print axioms QuaSAR.hybrid_distillation_ranking_preservation
+#print axioms QuaSAR.maxSim_lipschitz
+#print axioms QuaSAR.hybrid_multivector_maxsim_preservation
+#print axioms QuaSAR.hybrid_compute_strictly_beats_full_transformer
+#print axioms QuaSAR.hybrid_ga_strictly_beats_pure_ssm_copy
+#print axioms QuaSAR.layerwise_distillation_error_telescoping
+#print axioms QuaSAR.stage1_layer_alignment_reduces_global_error
