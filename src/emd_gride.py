@@ -375,12 +375,19 @@ def union_of_manifolds_variance_test(
         b2 = rng.choice(lid_null, size=len(lid_null), replace=True)
         boot_ratios.append(np.var(b1, ddof=1) / max(np.var(b2, ddof=1), 1e-12))
 
+    cv_obs = float(np.std(lid_obs, ddof=1) / max(abs(np.mean(lid_obs)), 1e-12))
+    cv_null = float(np.std(lid_null, ddof=1) / max(abs(np.mean(lid_null)), 1e-12))
+    cv2_ratio = float((cv_obs ** 2) / max(cv_null ** 2, 1e-12))
+
     return {
         "mean_obs": float(np.mean(lid_obs)),
         "std_obs": float(np.std(lid_obs, ddof=1)),
+        "cv_obs": cv_obs,
         "mean_null": float(np.mean(lid_null)),
         "std_null": float(np.std(lid_null, ddof=1)),
+        "cv_null": cv_null,
         "var_ratio": float(ratio),
+        "cv2_ratio": cv2_ratio,
         "var_ratio_ci95": [float(np.quantile(boot_ratios, 0.025)), float(np.quantile(boot_ratios, 0.975))],
         "p_perm": float(p_perm),
     }

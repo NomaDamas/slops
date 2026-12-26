@@ -10,7 +10,7 @@
 본 연구 저장소는 **미시세계(microscopic world)에서 단일 매끄러운 다양체 가설(Single Smooth Manifold Hypothesis)이 성립하는지, 아니면 특이점을 포함한 층화 공간(Whitney-stratified space)으로 붕괴하는지**를 실제 LHC 양성자–양성자 충돌 데이터(**CMS 2011A Open Data** + **Pythia 6 SIM/GEN**)와 다중-프롱 제트(**JetNet30**: $q, g, W, Z, t$) 위에서 세 가지 독립적 기하·위상 추정기(100% Exact LP EMD Local GRIDE, On-Shell Exact-`jacrev` FLIPD & Stańczuk Normal-Bundle SVD, Punctured-Annulus Local Persistent Homology)로 실증 검증한 결과입니다.
 
 ### 핵심 실증 발견 (3대 캘리브레이션 전부 통과 후 도출)
-1. **단일 매끄러운 다양체 가설의 압도적 기각 ($H_{1a}$):** 매끄러운 단일 다양체 귀무가설($H_{0,\mathrm{smooth}}$) 대비 국소 내재차원(LID) 분산이 **실제 CMS 2011A 데이터에서 $54.27\times$ ($p=5.0\times 10^{-4}$)**, **JetNet30 Exact-LP EMD에서 $25.90\times$**, **On-Shell FLIPD에서 $15.55\times$**로 압도적으로 기각됨.
+1. **단일 매끄러운 다양체 가설의 압도적 기각 ($H_{1a}$):** 매끄러운 단일 다양체 귀무가설($H_{0,\mathrm{smooth}}$) 대비 스케일 불변 상대분산($\mathrm{CV}^2 = \sigma^2/\mu^2$) 비율이 **실제 CMS 2011A 데이터에서 $8.36\times$ (원시 분산비 $54.27\times, p=5.0\times 10^{-4}$)**, **JetNet30 Exact-LP EMD에서 $7.64\times$ (원시 $25.90\times$)**, **평균 일치 On-Shell FLIPD에서 $16.08\times$ (원시 $15.55\times$)**로 압도적으로 기각됨.
 2. **최적수송(EMD) 공간과 대수적 불변량(EFP) 공간 사이의 물리적 층화 역전(Stratification Inversion) 발견:**
    - **Exact-LP EMD 공간:** 1-프롱 쿼크/글루온의 초공선(UV) 연성 복사가 작은 스케일 $Q$에서 높은 프랙탈 차원을 형성하여 **$q(11.58) > g(11.11) > W(9.21) > Z(8.99) > t(7.50)$** (Kruskal–Wallis $p = 2.19\times 10^{-168}$, **비지도 Top vs. QCD AUROC = `0.868`**).
    - **IRC-safe EFP 공간 (On-Shell FLIPD & Stańczuk SVD):** 고정 스케일 확산은 3-프롱 탑 쿼크의 독립 다체 각도 불변량을 포착하여 **$t(5.05 / 5.55) \gg q,g,W,Z(3.68\text{–}4.19)$** (**비지도 Top vs. QCD AUROC = `0.874`**, 두 추정기 간 반상관 $\rho_S = -0.361, p = 1.23\times 10^{-77}$).
@@ -26,9 +26,9 @@
 | **Calibration #1:** Sinkhorn vs. Exact LP EMD (`124,750` pairs) | JetNet30 $500\times 500$ | Pearson $r = 0.9797$, Spearman $\rho = 0.9788$ |
 | **Calibration #2:** On-Shell Exact-`jacrev` FLIPD / Stańczuk SVD | Smooth $d \in \{3,6,10,15\} \subset \mathbb{R}^{34}$ | FLIPD: `3.25, 6.32, 10.29, 15.26` (MAE `0.28`); SVD: `3.12, 6.03, 10.00, 15.00` (MAE `0.04`) |
 | **Calibration #3:** Punctured-Annulus Local Homology | Intersecting 2D planes in $\mathbb{R}^5$ | Singularity AUROC $= \mathbf{0.9999}$ |
-| **UoM Excess Variance** vs. $H_{0,\mathrm{smooth}}$ | Real CMS 2011A Data (Exact-LP EMD) | **$54.27\times$** (95% CI `[48.50, 60.82]`, $p = 5.0\times 10^{-4}$) |
-| **UoM Excess Variance** vs. $H_{0,\mathrm{smooth}}$ | JetNet30 (Exact-LP EMD / On-Shell FLIPD) | **$25.90\times$** / **$15.55\times$** ($p = 5.0\times 10^{-4}$) |
-| **Unsupervised Top vs. QCD ($q/g$) AUROC** (Zero Labels) | JetNet30 (`+FLIPD` / `-Exact-GRIDE`) | **`0.874`** / **`0.868`** |
+| **UoM Scale-Invariant $\mathrm{CV}^2$ (Raw Var) Ratio** vs. $H_{0,\mathrm{smooth}}$ | Real CMS 2011A Data (Exact-LP EMD) | **$8.36\times$** (raw $54.27\times$, $p = 5.0\times 10^{-4}$) |
+| **UoM Scale-Invariant $\mathrm{CV}^2$ (Raw Var) Ratio** vs. $H_{0,\mathrm{smooth}}$ | JetNet30 (Exact-LP EMD / On-Shell FLIPD) | **$7.64\times$** (raw $25.90\times$) / **$16.08\times$** (raw $15.55\times$, $p = 5.0\times 10^{-4}$) |
+| **Unsupervised Top vs. QCD ($q/g$) AUROC** ($N=1{,}500$ landmarks) | JetNet30 (`+FLIPD` / `-Exact-GRIDE`) | **`0.874`** / **`0.868`** |
 | **Real LHC IRC Partial Correlation** (ctrl. mass & $n_{\mathrm{const}}$) | Real CMS 2011A Data ($\tau_{21}$ vs. $\mathcal{S}_{\mathrm{topo}}$) | $\rho_{\mathrm{partial}} = \mathbf{-0.3235}$ ($p = 4.38\times 10^{-16}$) |
 
 ---

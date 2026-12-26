@@ -83,7 +83,8 @@ def plot_fig1_calibration(calib: Dict, out_dir: Path):
     ax.errorbar(ds, flipd_m, yerr=flipd_s, fmt="o-", color="#d62728", capsize=3, lw=1.8, label="Exact-jacrev FLIPD")
     ax.plot(ds, svd_m, "s--", color="#1f77b4", lw=1.6, label="Stańczuk SVD (soft)")
     ax.plot(ds, svd_t, "^:", color="#2ca02c", lw=1.5, label="Stańczuk SVD (thresh)")
-    ax.set_xlabel("True Manifold Dimension $d_{\\rm true}$ in $\\mathbb{R}^{36}$")
+    ambient_D = next(iter(diff.values())).get("ambient_D", 34)
+    ax.set_xlabel(f"True Manifold Dimension $d_{{\\rm true}}$ in $\\mathbb{{R}}^{{{ambient_D}}}$")
     ax.set_ylabel("Estimated Intrinsic Dimension")
     ax.set_title("(b) Generative LID Calibration\n(Smooth Nonlinear Manifolds)")
     ax.legend(frameon=False, loc="upper left")
@@ -147,14 +148,15 @@ def plot_fig2_jetnet_stratification(data: Dict, out_dir: Path):
     m_svd = [np.mean(data["stanczuk_soft"][labels == i]) for i in range(len(classes))]
     s_svd = [np.std(data["stanczuk_soft"][labels == i]) / np.sqrt(np.sum(labels == i)) * 2 for i in range(len(classes))]
 
-    ax.bar(x_pos - w, m_gride, width=w, yerr=s_gride, capsize=2, color="#1f77b4", alpha=0.88, label="EMD-GRIDE ($k_1=8$)")
-    ax.bar(x_pos, m_flipd, width=w, yerr=s_flipd, capsize=2, color="#d62728", alpha=0.88, label="Exact-jacrev FLIPD")
-    ax.bar(x_pos + w, m_svd, width=w, yerr=s_svd, capsize=2, color="#2ca02c", alpha=0.88, label="Stańczuk SVD (soft)")
+    ax.bar(x_pos - w, m_gride, width=w, yerr=s_gride, capsize=2, color="#1f77b4", alpha=0.88, label="Exact-LP EMD-GRIDE ($k_1=8$)")
+    ax.bar(x_pos, m_flipd, width=w, yerr=s_flipd, capsize=2, color="#d62728", alpha=0.88, label="On-Shell Exact-jacrev FLIPD")
+    ax.bar(x_pos + w, m_svd, width=w, yerr=s_svd, capsize=2, color="#2ca02c", alpha=0.88, label="Stańczuk SVD (thresh)")
     ax.set_xticks(x_pos)
     ax.set_xticklabels(["$q$\n(1p)", "$g$\n(1p+rad)", "$W$\n(2p)", "$Z$\n(2p)", "$t$\n(3p)"])
+    ax.set_ylim(0.0, max(m_gride + m_flipd + m_svd) * 1.32)
     ax.set_ylabel("Estimated Local Intrinsic Dimension")
-    ax.set_title("(b) Cross-Estimator Prong Stratification\n($H_{1a}$: $q < g < W/Z < t$)")
-    ax.legend(frameon=False, fontsize=7.8, loc="upper left")
+    ax.set_title("(b) EMD vs. EFP Prong Stratification Inversion\n(Opposite Signs in OT vs. Algebraic Space)")
+    ax.legend(frameon=False, fontsize=7.6, loc="upper right")
 
     # Panel C: Cross-estimator scatter (EMD-GRIDE vs Exact-jacrev FLIPD)
     ax = axes[2]
@@ -215,26 +217,26 @@ def plot_fig3_topology_and_irc(topo_data: Dict, out_dir: Path):
     ax.set_title("(b) Singularity Coupling to IRC\nProng-Splitting Boundaries ($H_{1b}$)")
     ax.legend(frameon=False, loc="best")
 
-    # Panel C: Unsupervised ROC curves (W/Z/t vs q/g using ONLY geometric/topological scores)
+    # Panel C: Unsupervised ROC curves (W/Z/t vs q/g using ONLY geometric/topological scores — NO silent flipping!)
     ax = axes[2]
     y_bin = topo_data["unsup_y_multiprong"]
-    for name, scores, col, ls in [
-        ("EMD-GRIDE LID", topo_data["unsup_score_gride"], "#1f77b4", "-"),
-        ("Exact-jacrev FLIPD", topo_data["unsup_score_flipd"], "#d62728", "--"),
-        ("Local Homology $\\mathcal{S}_{\\rm topo}$", topo_data["unsup_score_topo"], "#ff7f0e", ":"),
-        ("Combined (LID + $\\mathcal{S}_{\\rm topo}$)", topo_data["unsup_score_combined"], "#2ca02c", "-"),
-    ]:
+    curves = [
+        ("$-$Exact-LP EMD-GRIDE", -topo_data["unsup_score_gride"], "#1f77b4", "-"),
+        ("$+$On-Shell FLIPD", topo_data["unsup_score_flipd"], "#d62728", "--"),
+        ("$-$Local Homology $\\mathcal{S}_{\\rm topo}$", -topo_data["unsup_score_topo"], "#ff7f0e", ":"),
+        ("Pre-reg. Same-Sign Sum", topo_data["unsup_score_combined"], "#7f7f7f", "-."),
+    ]
+    if "unsup_score_sign_aware" in topo_data:
+        curves.append(("Sign-Aware ($-$GRIDE $+$ FLIPD)", topo_data["unsup_score_sign_aware"], "#2ca02c", "-"))
+    for name, scores, col, ls in curves:
         auc = roc_auc_score(y_bin, scores)
-        if auc < 0.5:
-            scores = -scores
-            auc = 1.0 - auc
         fpr, tpr, _ = roc_curve(y_bin, scores)
         ax.plot(fpr, tpr, color=col, ls=ls, lw=1.9, label=f"{name} (AUC={auc:.3f})")
     ax.plot([0, 1], [0, 1], "k:", lw=0.9)
     ax.set_xlabel("False Positive Rate (QCD $q/g$)")
     ax.set_ylabel("True Positive Rate (Boosted $W/Z/t$)")
-    ax.set_title("(c) Unsupervised Multi-Prong Stratification\n(Zero Class Labels Used)")
-    ax.legend(frameon=False, loc="lower right", fontsize=8)
+    ax.set_title("(c) Unsupervised Multi-Prong Stratification\n($N=1{,}500$ Stratified Landmarks, Zero Labels)")
+    ax.legend(frameon=False, loc="lower right", fontsize=7.5)
 
     _save(fig, out_dir, "fig3_irc_singularities_topology")
 
@@ -272,9 +274,10 @@ def plot_fig4_detector_smearing(det_data: Dict, out_dir: Path):
     ax.bar(x_pos + w / 2, det_data["jn_smear_class_gride"], width=w, color="#ff7f0e", alpha=0.88, edgecolor="black", label="Calorimeter-Smeared ($0.087\\times 0.087$)")
     ax.set_xticks(x_pos)
     ax.set_xticklabels(["$q$", "$g$", "$W$", "$Z$", "$t$"])
+    ax.set_ylim(0.0, max(det_data["jn_truth_class_gride"] + det_data["jn_smear_class_gride"]) * 1.28)
     ax.set_ylabel("Local GRIDE ($k_1=8$) Across Prong Strata")
-    ax.set_title("(b) Controlled Calorimeter-Smearing Ablation\n(Preservation of Prong Ordering under $H_{1c}$)")
-    ax.legend(frameon=False, loc="upper left", fontsize=8.5)
+    ax.set_title("(b) Controlled Calorimeter-Smearing Ablation\n(UV Collapse & Prong-Ordering Inversion under $H_{1c}$)")
+    ax.legend(frameon=False, loc="upper right", fontsize=8.3)
 
     _save(fig, out_dir, "fig4_cms_detector_smearing_h1c")
 
@@ -295,7 +298,7 @@ def plot_fig5_normal_bundle_spectra(spec_data: Dict, out_dir: Path):
         if key in spec_data:
             ax.plot(idx, spec_data[key], ls=ls, color=col, lw=1.9, label=label)
     ax.axhline(0.5, color="gray", ls="--", lw=0.9, label="Normal/Tangent threshold ($\\sigma=0.5$)")
-    ax.set_xlabel("Singular Value Index $j$ (Sorted Descending, Ambient EFP $D=36$)")
+    ax.set_xlabel(f"Singular Value Index $j$ (Sorted Descending, Ambient EFP $D={D}$)")
     ax.set_ylabel("Normalized Score Singular Value $\\sigma_j / \\sqrt{K_{\\rm probe}}$")
     ax.set_title("Stańczuk Normal-Bundle SVD Spectra ($\\text{LID} = D - \\text{Normal Rank}$)")
     ax.legend(frameon=False, loc="lower left", fontsize=8.5)

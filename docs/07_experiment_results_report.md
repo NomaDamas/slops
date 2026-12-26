@@ -19,7 +19,7 @@ We executed the complete 3-estimator, 4-null-control empirical investigation of 
 | Hypothesis | Empirical Result | Verdict | Key Verified Quantitative Evidence |
 | :--- | :--- | :---: | :--- |
 | **Calibration Suite** (Sinkhorn vs. Exact LP; Synthetic $d\in\{3,6,10,15\}$; Toy Intersecting Planes) | **All 3 gates passed cleanly** (after catching & fixing initial primal-Sinkhorn zero-clipping & off-shell FLIPD offset!) | **PASS** | Sinkhorn vs. exact LP (`124,750` pairs): $r=0.9797, \rho=0.9788$. On-shell FLIPD MAE $= 0.28$; Stańczuk SVD MAE $= 0.04$ (`3.12, 6.03, 10.00, 15.00`). Toy Whitney singularity AUROC $= 0.9999$. |
-| **$H_{1a}$ (Union-of-Manifolds Rejection & Prong Stratification)** | **Single Smooth Manifold Hypothesis overwhelmingly rejected**, WITH a striking **metric-dependent stratification inversion** between EMD optimal transport and EFP invariant space! | **CONFIRMED (with key physical refinement)** | Excess LID variance vs. $H_{0,\mathrm{smooth}}$: **$54.27\times$** on Real CMS 2011A Data ($p=5.0\times 10^{-4}$), **$25.90\times$** on JetNet30 Exact-LP EMD ($p=5.0\times 10^{-4}$), **$15.55\times$** on On-Shell FLIPD ($p=5.0\times 10^{-4}$). Kruskal–Wallis across JetNet classes: $H = 784.05, p = 2.19\times 10^{-168}$. **Unsupervised Top vs. QCD AUROC = `0.874` (`+FLIPD`) and `0.868` (`-GRIDE`) with zero labels!** |
+| **$H_{1a}$ (Union-of-Manifolds Rejection & Prong Stratification)** | **Single Smooth Manifold Hypothesis overwhelmingly rejected**, WITH a striking **metric-dependent stratification inversion** between EMD optimal transport and EFP invariant space! | **CONFIRMED (with key physical refinement)** | Scale-invariant relative-variance ($\mathrm{CV}^2=\sigma^2/\mu^2$) ratios vs. $H_{0,\mathrm{smooth}}$: **$8.36\times$** on Real CMS 2011A Data (raw $54.27\times, p=5.0\times 10^{-4}$), **$7.64\times$** on JetNet30 Exact-LP EMD (raw $25.90\times, p=5.0\times 10^{-4}$), **$16.08\times$** on strictly mean-matched On-Shell FLIPD (raw $15.55\times, p=5.0\times 10^{-4}$). Kruskal–Wallis across JetNet classes: $H = 784.05, p = 2.19\times 10^{-168}$. **Unsupervised Top vs. QCD AUROC ($N=1{,}500$ stratified landmarks) = `0.874` (`+FLIPD`) and `0.868` (`-GRIDE`)!** |
 | **$H_{1b}$ (Local Punctured-Annulus Topological Singularities at IRC Boundaries)** | **Statistically significant partial coupling on Real CMS 2011A Data**, but **no clean excess over dimension-matched $H_{0,\mathrm{smooth}}$** and weak unsupervised tagging AUROC (`0.48–0.54`). | **PARTIAL / NUANCED** | Real CMS 2011A Data exact-LP local topology couples strongly to $\tau_{21}$ **controlling for both jet mass & multiplicity** ($\rho_{\mathrm{partial}} = -0.3235, p = 4.38\times 10^{-16}$) and $\tau_{32}$ ($\rho_{\mathrm{partial}} = +0.1344, p = 9.67\times 10^{-4}$). However, raw $\mathcal{S}_{\mathrm{topo}}$ is lower than sparse high-$d$ $H_{0,\mathrm{smooth}}$ (`1.043` vs `1.170`) and alone yields AUROC $\approx 0.52\text{–}0.54$ for multi-prong separation, establishing a concrete finite-sample ceiling for $k=48$ local persistent homology in $d \approx 9$–$12$ spaces. |
 | **$H_{1c}$ (Detector-Resolution Coarse-Graining & UV Collapse)** | **Strikingly confirmed across BOTH Real CMS Data/SIM/GEN and controlled calorimeter-smearing ablation!** | **CONFIRMED** | CMS calorimeter grid smearing ($0.087\times 0.087$) **collapses** fine-scale JetNet Exact-LP EMD dimension from `9.42` down to `5.48` and **inverts** prong ordering (`q: 11.58 → 4.83` vs `t: 7.50 → 6.36`), directly proving that UV collinear soft radiation dominates truth-level 1-prong EMD dimension while detector coarse-graining projects jets onto the resolved multi-prong skeleton! Real CMS Data (`12.34`, `FLIPD=5.13`) matches CMS SIM (`13.86`, `5.04`) and shifts median EMD scale $Q_8$ upward by $+65\%$ over GEN truth (`0.0324 → 0.0533`). |
 
@@ -49,11 +49,13 @@ Before interpreting any collider geometry, all three independent estimators were
 
 Both independent dimension estimators overwhelmingly reject the dimension-matched single smooth manifold null $H_{0,\mathrm{smooth}}$ ($B=2{,}000$ permutations, floor $p = 1/2001 = 5.0\times 10^{-4}$):
 
-| Dataset & Estimator | Observed Mean $\pm$ Std | $H_{0,\mathrm{smooth}}$ Mean $\pm$ Std | Variance Ratio $\sigma^2_{\mathrm{obs}}/\sigma^2_{\mathrm{null}}$ (95% Boot CI) | Permutation $p$-value |
-| :--- | :---: | :---: | :---: | :---: |
-| **Real CMS 2011A Data** (Exact-LP EMD GRIDE, $k_1=8$) | $13.39 \pm 3.86$ | $5.26 \pm 0.52$ | **$54.27\times$** `[48.50, 60.82]` | **$5.0 \times 10^{-4}$** |
-| **JetNet30 Mixed** (Exact-LP EMD GRIDE, $k_1=8$) | $9.68 \pm 2.67$ | $5.26 \pm 0.52$ | **$25.90\times$** `[23.17, 29.07]` | **$5.0 \times 10^{-4}$** |
-| **JetNet30 Mixed** (On-Shell Exact-`jacrev` FLIPD, EFP $D=34$) | $4.02 \pm 0.93$ | $4.09 \pm 0.24$ | **$15.55\times$** `[12.37, 18.75]` | **$5.0 \times 10^{-4}$** |
+| Dataset & Estimator | Observed Mean $\pm$ Std ($\mathrm{CV}$) | $H_{0,\mathrm{smooth}}$ Mean $\pm$ Std ($\mathrm{CV}$) | Raw Variance Ratio $\sigma^2_{\mathrm{obs}}/\sigma^2_{\mathrm{null}}$ (95% CI) | Scale-Invariant $\mathrm{CV}^2$ Ratio $(\sigma/\mu)^2_{\mathrm{obs}}/(\sigma/\mu)^2_{\mathrm{null}}$ | Permutation $p$-value |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Real CMS 2011A Data** (Exact-LP EMD GRIDE, $k_1=8$) | $13.39 \pm 3.86$ (`0.289`) | $5.26 \pm 0.52$ (`0.100`) | $54.27\times$ `[48.50, 60.82]` | **$8.36\times$** | **$5.0 \times 10^{-4}$** |
+| **JetNet30 Mixed** (Exact-LP EMD GRIDE, $k_1=8$) | $9.68 \pm 2.67$ (`0.276`) | $5.26 \pm 0.52$ (`0.100`) | $25.90\times$ `[23.17, 29.07]` | **$7.64\times$** | **$5.0 \times 10^{-4}$** |
+| **JetNet30 Mixed** (On-Shell Exact-`jacrev` FLIPD, EFP $D=34$) | $4.02 \pm 0.93$ (`0.231`) | $4.09 \pm 0.24$ (`0.058`) | $15.55\times$ `[12.37, 18.75]` | **$16.08\times$** | **$5.0 \times 10^{-4}$** |
+
+*Mean-Scaling Transparency Note (EMD $H_{0,\mathrm{smooth}}$):* In `src/jet_features.py`, `generate_null_smooth_manifold_jets` uses a 6-mode smooth Fourier weight basis modulo $SO(2) \times \mathbb{Z}_2$ symmetry quotienting, yielding an effective EMD dimension of $5.26 \pm 0.52$ rather than $9$. Because GRIDE's estimator variance scales as $\operatorname{Var}(\hat{d}) \propto d^2$, raw variance ratios ($25.90\times, 54.27\times$) combine true stratification heterogeneity with mean-squared scaling. Reporting the **scale-invariant relative-variance ($\mathrm{CV}^2 = \sigma^2/\mu^2$) ratios** removes this mean-scaling effect completely and confirms that $H_{0,\mathrm{smooth}}$ is still overwhelmingly rejected at **$7.64\times$** (JetNet Exact-LP EMD), **$8.36\times$** (Real CMS 2011A Data), and **$16.08\times$** (strictly mean-matched JetNet On-Shell FLIPD, $4.02$ vs. $4.09$).
 
 *Control Insight ($H_{0,\mathrm{perm}}$):* Destroying multi-prong angular correlations via mass-binned constituent shuffling ($H_{0,\mathrm{perm}}$) **inflates** global dimension sharply (`JetNet30`: $9.42 \to 17.58$ in EMD; $4.02 \to 5.07$ in FLIPD; `CMS Data`: $12.34 \to 13.93$ in EMD), confirming that physical QCD collinear-soft radiation and resonance decays strongly **compress** jets onto lower-dimensional physical strata relative to uncorrelated phase space!
 
@@ -78,14 +80,14 @@ Across JetNet30 ($N=2{,}500$, $500$/class), Kruskal–Wallis confirms extreme pr
 
 ### 2.3 Zero-Label Unsupervised Multi-Prong Stratification AUROCs (`fig3_irc_singularities_topology.png`)
 
-Without using a single class label during feature construction, training, or scoring:
+Evaluated on the **$N = 1{,}500$ $\tau_{21}$-stratified JetNet30 landmarks** (`300/class`, identical subset across all 3 estimators) without using a single class label during feature construction, training, or scoring:
 - **Boosted 3-Prong Top vs. QCD ($q/g$):**
   - On-Shell Exact-`jacrev` FLIPD (`+FLIPD`): **AUROC = `0.874`**!
   - Exact-LP EMD Local GRIDE (`-GRIDE`, reversed sign reflecting lower EMD dim at large resonant $Q$): **AUROC = `1 - 0.132 = 0.868`**!
 - **All Multi-Prong Resonances ($W/Z/t$) vs. QCD ($q/g$):**
   - Exact-LP EMD Local GRIDE (`-GRIDE`): **AUROC = `1 - 0.218 = 0.782`**!
-  - On-Shell FLIPD (`+FLIPD`): **AUROC = `0.641`**; Stańczuk SVD: **AUROC = `0.638`**.
-*(Note: Because our pre-registered linear sum `z(+GRIDE) + z(+FLIPD)` assumed same-sign concordance prior to discovering the physical EMD/EFP inversion, the raw same-sign sum cancels partially to `0.351`/`0.476` — we report this honestly as pre-registered, while noting that the sign-aware geometric features individually reach `0.868` and `0.874`!)*
+  - On-Shell FLIPD (`+FLIPD`): **AUROC = `0.641`**; Stańczuk SVD (`thresh`): **AUROC = `0.638`**.
+*(Note: Because our pre-registered linear sum `z(+GRIDE) + z(+FLIPD) + 0.5*z(S_topo)` assumed same-sign concordance prior to discovering the physical EMD/EFP inversion, the raw same-sign sum cancels to `0.351` (`W/Z/t`) / `0.476` (`top`)—explicitly plotted unflipped in `fig3(c)` alongside the physical sign-aware combination `-z(GRIDE) + z(FLIPD)`!)*
 
 ---
 

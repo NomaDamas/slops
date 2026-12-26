@@ -6,6 +6,7 @@ merged seamlessly with Stage B+C exact-LP-EMD checkpoint to produce final
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import platform
@@ -25,7 +26,11 @@ from jet_features import (
     generate_null_perm_jets,
     generate_null_smooth_manifold_efp,
 )
-from emd_gride import union_of_manifolds_variance_test
+from emd_gride import (
+    compute_sinkhorn_emd_matrix_gpu,
+    calibrate_sinkhorn_vs_exact,
+    union_of_manifolds_variance_test,
+)
 from diffusion_lid import train_edm_denoiser
 from run_refined import compute_onshell_flipd_and_svd, calibrate_onshell_diffusion
 from plotting import (
@@ -37,7 +42,23 @@ from plotting import (
 )
 
 
+def _add_cv2_fields(d: dict) -> dict:
+    """Ensure scale-invariant CV^2 = (std/mean)^2 ratios are explicitly present."""
+    if not isinstance(d, dict) or "mean_obs" not in d:
+        return d
+    cv_obs = d["std_obs"] / max(abs(d["mean_obs"]), 1e-12)
+    cv_null = d["std_null"] / max(abs(d["mean_null"]), 1e-12)
+    d["cv_obs"] = float(cv_obs)
+    d["cv_null"] = float(cv_null)
+    d["cv2_ratio"] = float((cv_obs ** 2) / max(cv_null ** 2, 1e-12))
+    return d
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--replot-only", action="store_true", help="Fast re-plot of all 5 figures & CV2 patch using saved summary_metrics.json + stage_bc_checkpoint.npz")
+    args = parser.parse_args()
+
     t0 = time.time()
     SEED = 42
     np.random.seed(SEED)
@@ -47,10 +68,12 @@ def main():
     data_dir = base_dir / "data"
     res_dir = base_dir / "results"
     fig_dir = base_dir / "figures"
+    fig_dir.mkdir(parents=True, exist_ok=True)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     classes = ["q", "g", "w", "z", "t"]
 
-    prev_summary = json.load(open(res_dir / "summary_metrics.json"))
+    summary_path = res_dir / "summary_metrics.json"
+    prev_summary = json.load(open(summary_path)) if summary_path.exists() else {}
     bc_json = json.load(open(res_dir / "stage_bc_summary.json"))
     bc_arr = np.load(res_dir / "stage_bc_checkpoint.npz")
 
@@ -100,8 +123,19 @@ def main():
     Z_cms_s, _ = standardize_efps(efp_cms_d, efp_cms_s)
     Z_cms_g, _ = standardize_efps(efp_cms_d, efp_cms_g)
 
+    # Calibration #1: reuse cached Sinkhorn-vs-Exact calibration if present, else compute inline (fresh-clone safe!)
+    calib_sk = prev_summary.get("calibrations", {}).get("sinkhorn_vs_exact")
+    if not calib_sk:
+        print("  [CALIB #1 INLINE] Computing 500x500 GPU Sinkhorn vs. Exact LP EMD calibration...")
+        sub_x, sub_y, sub_z = xq_full[ex_idx][:500], yq_full[ex_idx][:500], zq_full[ex_idx][:500]
+        D_sk_sub = compute_sinkhorn_emd_matrix_gpu(sub_x, sub_y, sub_z, R=0.8, eps=0.025, n_iters=35, device=device)
+        calib_sk = calibrate_sinkhorn_vs_exact(sub_x, sub_y, sub_z, D_sk_sub, n_sub=500, R=0.8, n_workers=min(32, os.cpu_count() or 8), seed=SEED)
+
     # Calib #2 (On-Shell Exact-jacrev FLIPD + Stanczuk SVD)
-    calib_diff = calibrate_onshell_diffusion([3, 6, 10, 15], ambient_D=34, device=device, seed=SEED)
+    if args.replot_only and "diffusion_synthetic" in prev_summary.get("calibrations", {}):
+        calib_diff = prev_summary["calibrations"]["diffusion_synthetic"]
+    else:
+        calib_diff = calibrate_onshell_diffusion([3, 6, 10, 15], ambient_D=34, device=device, seed=SEED)
 
     # Train EDM score networks (65 epochs — crisp convergence in ~3 min!)
     model_jn, tr_jn = train_edm_denoiser(Z_jn_full, epochs=65, batch_size=512, hidden=256, n_blocks=4, device=device, seed=SEED)
@@ -112,20 +146,25 @@ def main():
     model_null, _ = train_edm_denoiser(Z_null_sm, epochs=65, batch_size=512, hidden=256, n_blocks=4, device=device, seed=SEED + 41)
     eval_null_sm = compute_onshell_flipd_and_svd(model_null, Z_null_sm[:2500], sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 41)
 
-    model_jnsm, _ = train_edm_denoiser(Z_jnsm, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 42)
-    eval_jnsm = compute_onshell_flipd_and_svd(model_jnsm, Z_jnsm, sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 42)
+    if args.replot_only and "estimator2_diffusion" in prev_summary:
+        # Fast deterministic re-eval of model_jn, model_null, model_cms_d only for fig2/3/5 arrays
+        eval_jnsm = eval_jnperm = eval_cms_s = eval_cms_g = None
+    else:
+        model_jnsm, _ = train_edm_denoiser(Z_jnsm, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 42)
+        eval_jnsm = compute_onshell_flipd_and_svd(model_jnsm, Z_jnsm, sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 42)
 
-    model_jnperm, _ = train_edm_denoiser(Z_jn_perm, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 43)
-    eval_jnperm = compute_onshell_flipd_and_svd(model_jnperm, Z_jn_perm, sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 43)
+        model_jnperm, _ = train_edm_denoiser(Z_jn_perm, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 43)
+        eval_jnperm = compute_onshell_flipd_and_svd(model_jnperm, Z_jn_perm, sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 43)
 
     model_cms_d, _ = train_edm_denoiser(Z_cms_d, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 50)
     eval_cms_d = compute_onshell_flipd_and_svd(model_cms_d, Z_cms_d[:1600], sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 50)
 
-    model_cms_s, _ = train_edm_denoiser(Z_cms_s, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 51)
-    eval_cms_s = compute_onshell_flipd_and_svd(model_cms_s, Z_cms_s[:1600], sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 51)
+    if not (args.replot_only and "estimator2_diffusion" in prev_summary):
+        model_cms_s, _ = train_edm_denoiser(Z_cms_s, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 51)
+        eval_cms_s = compute_onshell_flipd_and_svd(model_cms_s, Z_cms_s[:1600], sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 51)
 
-    model_cms_g, _ = train_edm_denoiser(Z_cms_g, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 52)
-    eval_cms_g = compute_onshell_flipd_and_svd(model_cms_g, Z_cms_g[:1600], sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 52)
+        model_cms_g, _ = train_edm_denoiser(Z_cms_g, epochs=65, batch_size=256, hidden=256, n_blocks=4, device=device, seed=SEED + 52)
+        eval_cms_g = compute_onshell_flipd_and_svd(model_cms_g, Z_cms_g[:1600], sigma_eval=0.08, k_mc=8, k_probe=128, device=device, seed=SEED + 52)
 
     # Cross-estimator concordance (100% Exact-LP GRIDE vs On-Shell FLIPD & Stanczuk SVD)
     s_ref = 2
@@ -136,7 +175,11 @@ def main():
     rho_cms_cross, p_cms_cross = spearmanr(lid_cms_d_g, eval_cms_d["flipd"])
 
     uom_flipd_vs_smooth = union_of_manifolds_variance_test(eval_jn["flipd"], eval_null_sm["flipd"], n_perm=2000, seed=SEED)
-    uom_flipd_vs_perm = union_of_manifolds_variance_test(eval_jn["flipd"], eval_jnperm["flipd"], n_perm=2000, seed=SEED + 1)
+    uom_flipd_vs_perm = (
+        _add_cv2_fields(prev_summary["estimator2_diffusion"]["uom_flipd_vs_H0_perm"])
+        if args.replot_only and "estimator2_diffusion" in prev_summary
+        else union_of_manifolds_variance_test(eval_jn["flipd"], eval_jnperm["flipd"], n_perm=2000, seed=SEED + 1)
+    )
 
     # Unsupervised multi-prong stratification AUROCs
     jn_lm_labels = jn_labels[jn_lm]
@@ -150,11 +193,13 @@ def main():
         return (a - np.mean(a)) / max(np.std(a), 1e-8)
 
     s_comb = zsc(s_gride) + zsc(s_flipd) + 0.5 * zsc(s_topo)
+    s_sign_aware = -zsc(s_gride) + zsc(s_flipd)
     auc_gride = float(roc_auc_score(y_mp, s_gride))
     auc_flipd = float(roc_auc_score(y_mp, s_flipd))
     auc_svd = float(roc_auc_score(y_mp, s_svd))
     auc_topo = float(roc_auc_score(y_mp, s_topo))
     auc_comb = float(roc_auc_score(y_mp, s_comb))
+    auc_sign_aware = float(roc_auc_score(y_mp, s_sign_aware))
 
     m_qt = (jn_lm_labels == 0) | (jn_lm_labels == 1) | (jn_lm_labels == 4)
     y_top = (jn_lm_labels[m_qt] == 4).astype(int)
@@ -162,30 +207,54 @@ def main():
     auc_top_flipd = float(roc_auc_score(y_top, s_flipd[m_qt]))
     auc_top_topo = float(roc_auc_score(y_top, s_topo[m_qt]))
     auc_top_comb = float(roc_auc_score(y_top, s_comb[m_qt]))
+    auc_top_sign_aware = float(roc_auc_score(y_top, s_sign_aware[m_qt]))
 
     class_flipd_stats = {}
     sv_spectra = {}
     for cid, cname in enumerate(classes):
         m = jn_labels == cid
+        jnsm_fl_m = (
+            prev_summary["estimator2_diffusion"]["jetnet_class_stats"][cname]["jnsm_flipd_mean"]
+            if args.replot_only and "estimator2_diffusion" in prev_summary
+            else float(np.mean(eval_jnsm["flipd"][m]))
+        )
         class_flipd_stats[cname] = {
             "flipd_mean": float(np.mean(eval_jn["flipd"][m])),
             "flipd_std": float(np.std(eval_jn["flipd"][m])),
             "stanczuk_thresh_mean": float(np.mean(eval_jn["stanczuk_svd_thresh"][m])),
             "stanczuk_soft_mean": float(np.mean(eval_jn["stanczuk_svd_soft"][m])),
-            "jnsm_flipd_mean": float(np.mean(eval_jnsm["flipd"][m])),
+            "jnsm_flipd_mean": jnsm_fl_m,
         }
         sv_spectra[cname] = compute_onshell_flipd_and_svd(model_jn, Z_jn_ex[m][:400], sigma_eval=0.08, k_mc=2, k_probe=128, device=device, seed=SEED)["sv_spectra_mean"]
     sv_spectra["cms_data"] = eval_cms_d["sv_spectra_mean"]
     sv_spectra["H0_smooth"] = eval_null_sm["sv_spectra_mean"]
 
+    est1 = bc_json["estimator1_gride"]
+    for ukey in ["uom_jetnet_vs_H0_smooth", "uom_jetnet_vs_H0_perm", "uom_cms_data_vs_H0_smooth", "uom_cms_data_vs_H0_perm"]:
+        est1[ukey] = _add_cv2_fields(est1[ukey])
+
     est3 = bc_json["estimator3_topology"]
     est3["unsupervised_multiprong_auroc"] = {
-        "WZt_vs_qg_gride": auc_gride, "WZt_vs_qg_flipd": auc_flipd,
-        "WZt_vs_qg_stanczuk_svd": auc_svd, "WZt_vs_qg_topology": auc_topo,
-        "WZt_vs_qg_combined": auc_comb,
-        "top_vs_qg_gride": auc_top_gride, "top_vs_qg_flipd": auc_top_flipd,
-        "top_vs_qg_topology": auc_top_topo, "top_vs_qg_combined": auc_top_comb,
+        "n_landmarks_eval": int(len(jn_lm)),
+        "WZt_vs_qg_gride": auc_gride, "WZt_vs_qg_neg_gride": 1.0 - auc_gride,
+        "WZt_vs_qg_flipd": auc_flipd, "WZt_vs_qg_stanczuk_svd": auc_svd,
+        "WZt_vs_qg_topology": auc_topo, "WZt_vs_qg_combined_prereg": auc_comb,
+        "WZt_vs_qg_sign_aware": auc_sign_aware,
+        "top_vs_qg_gride": auc_top_gride, "top_vs_qg_neg_gride": 1.0 - auc_top_gride,
+        "top_vs_qg_flipd": auc_top_flipd, "top_vs_qg_topology": auc_top_topo,
+        "top_vs_qg_combined_prereg": auc_top_comb, "top_vs_qg_sign_aware": auc_top_sign_aware,
     }
+
+    cms_sim_dict = (
+        prev_summary["estimator2_diffusion"]["cms_sim_flipd"]
+        if args.replot_only and "estimator2_diffusion" in prev_summary
+        else {"mean": float(np.mean(eval_cms_s["flipd"])), "std": float(np.std(eval_cms_s["flipd"])), "stanczuk_thresh": float(np.mean(eval_cms_s["stanczuk_svd_thresh"]))}
+    )
+    cms_gen_dict = (
+        prev_summary["estimator2_diffusion"]["cms_gen_flipd"]
+        if args.replot_only and "estimator2_diffusion" in prev_summary
+        else {"mean": float(np.mean(eval_cms_g["flipd"])), "std": float(np.std(eval_cms_g["flipd"])), "stanczuk_thresh": float(np.mean(eval_cms_g["stanczuk_svd_thresh"]))}
+    )
 
     summary = {
         "metadata": {
@@ -199,23 +268,23 @@ def main():
             "stage_a_runtime_sec": round(time.time() - t0, 2),
         },
         "calibrations": {
-            "sinkhorn_vs_exact": prev_summary.get("calibrations", {}).get("sinkhorn_vs_exact", {}),
+            "sinkhorn_vs_exact": calib_sk,
             "diffusion_synthetic": calib_diff,
             "topology_toy": bc_json["calib_topo"],
         },
         "efp_rank_checks": {"jetnet30": efp_stats_jn, "cms2011a_data": efp_stats_cms},
-        "estimator1_gride": bc_json["estimator1_gride"],
+        "estimator1_gride": est1,
         "estimator2_diffusion": {
             "train_jetnet_loss": tr_jn["final_loss"],
             "jetnet_class_stats": class_flipd_stats,
             "cross_estimator_spearman_gride_vs_flipd": {"rho": float(rho_cross), "p": float(p_cross)},
             "cross_estimator_spearman_gride_vs_stanczuk_thresh": {"rho": float(rho_cross_svd), "p": float(p_cross_svd)},
             "cms_data_cross_estimator_spearman": {"rho": float(rho_cms_cross), "p": float(p_cms_cross)},
-            "uom_flipd_vs_H0_smooth": uom_flipd_vs_smooth,
-            "uom_flipd_vs_H0_perm": uom_flipd_vs_perm,
+            "uom_flipd_vs_H0_smooth": _add_cv2_fields(uom_flipd_vs_smooth),
+            "uom_flipd_vs_H0_perm": _add_cv2_fields(uom_flipd_vs_perm),
             "cms_data_flipd": {"mean": float(np.mean(eval_cms_d["flipd"])), "std": float(np.std(eval_cms_d["flipd"])), "stanczuk_thresh": float(np.mean(eval_cms_d["stanczuk_svd_thresh"]))},
-            "cms_sim_flipd": {"mean": float(np.mean(eval_cms_s["flipd"])), "std": float(np.std(eval_cms_s["flipd"])), "stanczuk_thresh": float(np.mean(eval_cms_s["stanczuk_svd_thresh"]))},
-            "cms_gen_flipd": {"mean": float(np.mean(eval_cms_g["flipd"])), "std": float(np.std(eval_cms_g["flipd"])), "stanczuk_thresh": float(np.mean(eval_cms_g["stanczuk_svd_thresh"]))},
+            "cms_sim_flipd": cms_sim_dict,
+            "cms_gen_flipd": cms_gen_dict,
         },
         "estimator3_topology": est3,
     }
@@ -259,6 +328,7 @@ def main():
         "unsup_y_multiprong": y_mp,
         "unsup_score_gride": s_gride, "unsup_score_flipd": s_flipd,
         "unsup_score_topo": s_topo, "unsup_score_combined": s_comb,
+        "unsup_score_sign_aware": s_sign_aware,
     }, fig_dir)
 
     def _c(Q, gmat):
