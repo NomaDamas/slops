@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" width="920" height="480">
+<style>
+  .bg { fill: #ffffff; }
+  .panel { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+  .axis { stroke: #475569; stroke-width: 1.5; }
+  .title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; fill: #475569; }
+  .label { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: #1e293b; }
+  .tick { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; fill: #475569; }
+  .legend { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #1e293b; }
+  .annot { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 600; }
+</style>
+<rect class="bg" x="0" y="0" width="920" height="480" rx="8"/>
+<text class="title" x="72" y="32">4,096-Token Needle-in-a-Haystack Positional Depth Audit (Theorems 1, 3 &amp; 5)</text>
+<text class="subtitle" x="72" y="52">nDCG@10 (%) across needle depths (note: all-MiniLM-L6-v2 starts at 82.3% at 0% then collapses to 3.4%–4.6% past 256 tokens)</text>
+<rect class="panel" x="72" y="76" width="613" height="336"/>
+<line class="grid" x1="72" y1="412.0" x2="685" y2="412.0"/>
+<text class="tick" x="62" y="416.0" text-anchor="end">0%</text>
+<line class="grid" x1="72" y1="356.0" x2="685" y2="356.0"/>
+<text class="tick" x="62" y="360.0" text-anchor="end">4%</text>
+<line class="grid" x1="72" y1="300.0" x2="685" y2="300.0"/>
+<text class="tick" x="62" y="304.0" text-anchor="end">8%</text>
+<line class="grid" x1="72" y1="244.0" x2="685" y2="244.0"/>
+<text class="tick" x="62" y="248.0" text-anchor="end">12%</text>
+<line class="grid" x1="72" y1="188.0" x2="685" y2="188.0"/>
+<text class="tick" x="62" y="192.0" text-anchor="end">16%</text>
+<line class="grid" x1="72" y1="132.0" x2="685" y2="132.0"/>
+<text class="tick" x="62" y="136.0" text-anchor="end">20%</text>
+<line class="grid" x1="72" y1="76.0" x2="685" y2="76.0"/>
+<text class="tick" x="62" y="80.0" text-anchor="end">24%</text>
+<line class="grid" x1="72.0" y1="76" x2="72.0" y2="412"/>
+<text class="tick" x="72.0" y="432" text-anchor="middle">0%</text>
+<line class="grid" x1="225.2" y1="76" x2="225.2" y2="412"/>
+<text class="tick" x="225.2" y="432" text-anchor="middle">25%</text>
+<line class="grid" x1="378.5" y1="76" x2="378.5" y2="412"/>
+<text class="tick" x="378.5" y="432" text-anchor="middle">50%</text>
+<line class="grid" x1="531.8" y1="76" x2="531.8" y2="412"/>
+<text class="tick" x="531.8" y="432" text-anchor="middle">75%</text>
+<line class="grid" x1="685.0" y1="76" x2="685.0" y2="412"/>
+<text class="tick" x="685.0" y="432" text-anchor="middle">100%</text>
+<rect x="623.7" y="76" width="61.3" height="336" fill="#fef3c7" opacity="0.45"/>
+<text class="annot" x="654.4" y="94" text-anchor="middle" fill="#92400e">4K cap</text>
+<text class="annot" x="654.4" y="108" text-anchor="middle" fill="#92400e">trunc.</text>
+<line class="axis" x1="72" y1="412" x2="685" y2="412"/>
+<line class="axis" x1="72" y1="76" x2="72" y2="412"/>
+<text class="label" x="378.5" y="462" text-anchor="middle">Needle Position Depth inside 4,096-Token Document</text>
+<text class="label" x="22" y="244.0" text-anchor="middle" transform="rotate(-90 22 244.0)">nDCG@10 (%)</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="3.2" points="72.0,223.8 225.2,193.6 378.5,259.7 531.8,175.3 685.0,357.5"/>
+<circle cx="72.0" cy="223.8" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text class="annot" x="72.0" y="213.8" text-anchor="middle" fill="#2563eb">13.4%</text>
+<circle cx="225.2" cy="193.6" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text class="annot" x="225.2" y="183.6" text-anchor="middle" fill="#2563eb">15.6%</text>
+<circle cx="378.5" cy="259.7" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text class="annot" x="378.5" y="248.7" text-anchor="middle" fill="#2563eb">10.9%</text>
+<circle cx="531.8" cy="175.3" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<text class="annot" x="531.8" y="165.3" text-anchor="middle" fill="#2563eb">16.9%</text>
+<circle cx="685.0" cy="357.5" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-dasharray="6,3" points="72.0,253.5 225.2,173.2 378.5,256.4 531.8,166.3 685.0,356.2"/>
+<circle cx="72.0" cy="253.5" r="3.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="225.2" cy="173.2" r="3.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="378.5" cy="256.4" r="3.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="531.8" cy="166.3" r="3.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="685.0" cy="356.2" r="3.5" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="4,3" points="72.0,228.1 225.2,210.3 378.5,289.8 531.8,231.1 685.0,356.0"/>
+<circle cx="72.0" cy="228.1" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="225.2" cy="210.3" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="378.5" cy="289.8" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="531.8" cy="231.1" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="685.0" cy="356.0" r="3.5" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2.2" points="72.0,323.5 225.2,284.8 378.5,295.8 531.8,300.5 685.0,380.3"/>
+<circle cx="72.0" cy="323.5" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="225.2" cy="284.8" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="378.5" cy="295.8" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="531.8" cy="300.5" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="685.0" cy="380.3" r="3.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="6,4" points="72.0,306.5 225.2,281.3 378.5,323.0 531.8,289.8 685.0,357.6"/>
+<circle cx="72.0" cy="306.5" r="3.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="225.2" cy="281.3" r="3.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="378.5" cy="323.0" r="3.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="531.8" cy="289.8" r="3.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="685.0" cy="357.6" r="3.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="2,3" points="72.0,365.9 225.2,361.3 378.5,375.9 531.8,358.8 685.0,362.0"/>
+<circle cx="72.0" cy="365.9" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="225.2" cy="361.3" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="378.5" cy="375.9" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="531.8" cy="358.8" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="685.0" cy="362.0" r="3.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<polyline fill="none" stroke="#64748b" stroke-width="2.0" stroke-dasharray="8,4" points="72.0,76.0 225.2,348.3 378.5,364.3 531.8,361.2 685.0,380.3"/>
+<circle cx="72.0" cy="76.0" r="3.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<text class="annot" x="80.0" y="90.0" text-anchor="start" fill="#64748b">↑ 82.3% (in 256-tok window)</text>
+<circle cx="225.2" cy="348.3" r="3.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="378.5" cy="364.3" r="3.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="531.8" cy="361.2" r="3.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="685.0" cy="380.3" r="3.5" fill="#64748b" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="695" y="76" width="212" height="202" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="703" y1="96" x2="727" y2="96" stroke="#2563eb" stroke-width="3.2"/>
+<circle cx="715" cy="96" r="3.2" fill="#2563eb"/>
+<text class="legend" x="735" y="100">QuaSAR (Ours)</text>
+<line x1="703" y1="122" x2="727" y2="122" stroke="#0ea5e9" stroke-width="2.2" stroke-dasharray="6,3"/>
+<circle cx="715" cy="122" r="3.2" fill="#0ea5e9"/>
+<text class="legend" x="735" y="126">QuaSAR Causal (no-bi)</text>
+<line x1="703" y1="148" x2="727" y2="148" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="4,3"/>
+<circle cx="715" cy="148" r="3.2" fill="#0d9488"/>
+<text class="legend" x="735" y="152">Mamba Late-Chunk (K=16)</text>
+<line x1="703" y1="174" x2="727" y2="174" stroke="#f59e0b" stroke-width="2.2"/>
+<circle cx="715" cy="174" r="3.2" fill="#f59e0b"/>
+<text class="legend" x="735" y="178">BiMamba-2 Mean</text>
+<line x1="703" y1="200" x2="727" y2="200" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="6,4"/>
+<circle cx="715" cy="200" r="3.2" fill="#ea580c"/>
+<text class="legend" x="735" y="204">Mamba-2 Mean</text>
+<line x1="703" y1="226" x2="727" y2="226" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="2,3"/>
+<circle cx="715" cy="226" r="3.2" fill="#dc2626"/>
+<text class="legend" x="735" y="230">Mamba-2 Last (Prior)</text>
+<line x1="703" y1="252" x2="727" y2="252" stroke="#64748b" stroke-width="2.0" stroke-dasharray="8,4"/>
+<circle cx="715" cy="252" r="3.2" fill="#64748b"/>
+<text class="legend" x="735" y="256">all-MiniLM-L6-v2 (256 cap)</text>
+</svg>

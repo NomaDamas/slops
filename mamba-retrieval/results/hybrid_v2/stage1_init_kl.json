@@ -1,0 +1,11 @@
+{
+  "hybrid_ga_17pct": 0.3617,
+  "hybrid_ga_8pct": 0.4567,
+  "hybrid_ga_4pct": 0.8856,
+  "hybrid_uniform_8pct": 1.0139,
+  "hybrid_rand_8pct": 1.1805,
+  "hybrid_rand_4pct": 1.3196,
+  "hybrid_bottom_8pct": 1.7047,
+  "hybrid_ssm_0pct": 1.7682,
+  "hybrid_ga_8pct_no_stage1": 2.814
+}

@@ -1,0 +1,233 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "lengths": [
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "models": {
+    "mamba2_single_vector": [
+      {
+        "seq_len": 512,
+        "latency_ms": 302.91,
+        "peak_vram_mb": 357.2,
+        "index_kb_per_doc": 0.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 1024,
+        "latency_ms": 299.07,
+        "peak_vram_mb": 430.7,
+        "index_kb_per_doc": 0.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 2048,
+        "latency_ms": 305.04,
+        "peak_vram_mb": 577.4,
+        "index_kb_per_doc": 0.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 4096,
+        "latency_ms": 686.89,
+        "peak_vram_mb": 870.4,
+        "index_kb_per_doc": 0.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 8192,
+        "latency_ms": 1763.11,
+        "peak_vram_mb": 1458.1,
+        "index_kb_per_doc": 0.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 16384,
+        "latency_ms": 3272.84,
+        "peak_vram_mb": 2652.8,
+        "index_kb_per_doc": 0.5,
+        "status": "ok"
+      }
+    ],
+    "quasar_k16": [
+      {
+        "seq_len": 512,
+        "latency_ms": 709.16,
+        "peak_vram_mb": 364.8,
+        "index_kb_per_doc": 8.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 1024,
+        "latency_ms": 659.14,
+        "peak_vram_mb": 439.6,
+        "index_kb_per_doc": 8.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 2048,
+        "latency_ms": 497.92,
+        "peak_vram_mb": 588.7,
+        "index_kb_per_doc": 8.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 4096,
+        "latency_ms": 868.17,
+        "peak_vram_mb": 888.5,
+        "index_kb_per_doc": 8.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 8192,
+        "latency_ms": 2604.52,
+        "peak_vram_mb": 1488.3,
+        "index_kb_per_doc": 8.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 16384,
+        "latency_ms": 6012.15,
+        "peak_vram_mb": 2707.0,
+        "index_kb_per_doc": 8.5,
+        "status": "ok"
+      }
+    ],
+    "transformer_colbert_eager": [
+      {
+        "seq_len": 512,
+        "latency_ms": 90.55,
+        "peak_vram_mb": 335.0,
+        "index_kb_per_doc": 128.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 1024,
+        "latency_ms": 58.69,
+        "peak_vram_mb": 409.5,
+        "index_kb_per_doc": 256.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 2048,
+        "latency_ms": 106.84,
+        "peak_vram_mb": 779.3,
+        "index_kb_per_doc": 512.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 4096,
+        "latency_ms": 670.32,
+        "peak_vram_mb": 2240.3,
+        "index_kb_per_doc": 1024.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 8192,
+        "latency_ms": 2190.6,
+        "peak_vram_mb": 8042.4,
+        "index_kb_per_doc": 2048.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 16384,
+        "latency_ms": 7787.27,
+        "peak_vram_mb": 31166.5,
+        "index_kb_per_doc": 4096.0,
+        "status": "ok"
+      }
+    ],
+    "transformer_biencoder_sdpa": [
+      {
+        "seq_len": 512,
+        "latency_ms": 33.76,
+        "peak_vram_mb": 290.3,
+        "index_kb_per_doc": 1.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 1024,
+        "latency_ms": 36.64,
+        "peak_vram_mb": 303.3,
+        "index_kb_per_doc": 1.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 2048,
+        "latency_ms": 73.47,
+        "peak_vram_mb": 323.3,
+        "index_kb_per_doc": 1.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 4096,
+        "latency_ms": 54.24,
+        "peak_vram_mb": 368.4,
+        "index_kb_per_doc": 1.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 8192,
+        "latency_ms": 120.51,
+        "peak_vram_mb": 458.5,
+        "index_kb_per_doc": 1.5,
+        "status": "ok"
+      },
+      {
+        "seq_len": 16384,
+        "latency_ms": 113.33,
+        "peak_vram_mb": 638.6,
+        "index_kb_per_doc": 1.5,
+        "status": "ok"
+      }
+    ],
+    "transformer_colbert_sdpa": [
+      {
+        "seq_len": 512,
+        "latency_ms": 33.76,
+        "peak_vram_mb": 290.3,
+        "index_kb_per_doc": 128.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 1024,
+        "latency_ms": 36.64,
+        "peak_vram_mb": 303.3,
+        "index_kb_per_doc": 256.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 2048,
+        "latency_ms": 73.47,
+        "peak_vram_mb": 323.3,
+        "index_kb_per_doc": 512.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 4096,
+        "latency_ms": 54.24,
+        "peak_vram_mb": 368.4,
+        "index_kb_per_doc": 1024.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 8192,
+        "latency_ms": 120.51,
+        "peak_vram_mb": 458.5,
+        "index_kb_per_doc": 2048.0,
+        "status": "ok"
+      },
+      {
+        "seq_len": 16384,
+        "latency_ms": 113.33,
+        "peak_vram_mb": 638.6,
+        "index_kb_per_doc": 4096.0,
+        "status": "ok"
+      }
+    ]
+  }
+}

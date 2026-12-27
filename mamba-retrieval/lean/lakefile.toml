@@ -1,0 +1,6 @@
+name = "quasar"
+version = "0.1.0"
+defaultTargets = ["QuaSAR"]
+
+[[lean_lib]]
+name = "QuaSAR"

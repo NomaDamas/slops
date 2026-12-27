@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+lean/.lake/
+*.pt
+*.ckpt
+*.safetensors
+.DS_Store
+results/checkpoints/
+results/tokenized_*.pt
+results/train_pairs_*.json
