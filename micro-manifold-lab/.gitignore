@@ -1,0 +1,26 @@
+# Python / virtualenvs / caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.uv_cache/
+tmp/
+
+# Raw large physics datasets (reproducibly fetched via src/download_data.py)
+data/
+*.h5
+*.hdf5
+*.parquet
+*.root
+*.tar.gz
+*.zip
+*.part
+
+# Large intermediate distance matrices / checkpoints
+results/*.npz
+results/*.npy
+results/*.pt
+results/*.pth
+*.log
+.DS_Store
