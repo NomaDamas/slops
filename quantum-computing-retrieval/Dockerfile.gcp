@@ -1,0 +1,71 @@
+FROM nvidia/cuda:12.6.3-runtime-ubuntu22.04
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=4 \
+    OPENBLAS_NUM_THREADS=4 \
+    TORCH_NUM_THREADS=4 \
+    HF_HUB_DISABLE_XET=1 \
+    HF_HOME=/opt/hf-cache \
+    SENTENCE_TRANSFORMERS_HOME=/opt/hf-cache \
+    TORCH_HOME=/opt/torch-cache \
+    UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    VIRTUAL_ENV=/opt/venv \
+    PATH="/opt/venv/bin:/usr/local/cuda/bin:${PATH}" \
+    LD_LIBRARY_PATH="/usr/local/nvidia/lib64:/usr/local/cuda/lib64"
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    git \
+    build-essential \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN uv python install 3.12 && \
+    uv venv /opt/venv --python 3.12
+
+RUN uv pip install --no-cache --python /opt/venv/bin/python \
+    --index-url https://download.pytorch.org/whl/cpu \
+    "torch>=2.5.0,<3.0" && \
+    uv pip install --no-cache --python /opt/venv/bin/python \
+    "numpy>=2.3,<2.7" \
+    "cirq-core==1.8.0" \
+    "cirq-google==1.8.0" \
+    "qsimcirq==0.22.1" \
+    "cuquantum-python-cu12==26.12.0" \
+    "custatevec-cu12==1.16.0" \
+    "cupy-cuda12x[ctk]==14.3.0" \
+    "nvidia-cuda-cccl-cu12>=12.9,<13" \
+    "scipy>=1.14.0" \
+    "ortools>=9.11.0" \
+    "dimod>=0.12.20" \
+    "dwave-samplers>=1.4.0" \
+    "rank-bm25>=0.2.2" \
+    "scikit-learn>=1.6.0" \
+    "networkx>=3.4" \
+    "matplotlib>=3.9.0" \
+    "pandas>=2.2.0" \
+    "datasets>=3.0.0" \
+    "sentence-transformers>=4.0.0" \
+    "pytest>=8.0.0" \
+    "google-cloud-storage>=2.18.0" && \
+    python -c "import torch; assert torch.version.cuda is None, f'Expected CPU torch, got CUDA {torch.version.cuda}'"
+
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-small-en-v1.5')"
+
+COPY pyproject.toml /app/pyproject.toml
+COPY src /app/src
+COPY data /app/data
+COPY experiments /app/experiments
+COPY scripts /app/scripts
+COPY tests /app/tests
+
+RUN uv pip install --no-cache --python /opt/venv/bin/python --no-deps -e .
+
+CMD ["python", "experiments/run_exp5_gcp_cuquantum.py", "--mode", "full", "--max-qubits", "auto"]

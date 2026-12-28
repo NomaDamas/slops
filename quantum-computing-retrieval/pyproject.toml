@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qbridge"
+version = "0.1.0"
+description = "Quantum-assisted multi-hop and multi-facet evidence retrieval via Q-BRIDGE"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cirq-core>=1.8.0",
+    "cirq-google>=1.8.0",
+    "qsimcirq>=0.22.1",
+    "numpy>=2.0.0",
+    "scipy>=1.14.0",
+    "ortools>=9.11.0",
+    "dimod>=0.12.20",
+    "dwave-samplers>=1.4.0",
+    "rank-bm25>=0.2.2",
+    "scikit-learn>=1.6.0",
+    "networkx>=3.4",
+    "matplotlib>=3.9.0",
+    "pandas>=2.2.0",
+    "datasets>=3.0.0",
+    "sentence-transformers>=4.0.0",
+    "torch>=2.5.0",
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,7 @@
+sub_experiment,benchmark,num_qubits,budget_k,p_layers,method,backend,num_instances,compiled_cz_gates,routed_swaps,sv_vram_gib,wall_time_ms,effective_bandwidth_gb_s,conservation_leak,subspace_overlap,survival_rate,rho_raw,rho_post,cvar_020_ratio,p_opt,tts_99,best_shot_ratio,best_shot_opt_rate,sf_em_best,sf_em_mode_valid
+exp5c_willow_large_qvm,trap1_2hop,20,4,2,qbridge_p2,willow_pink_gpu_traj,2,190.0,0.0,,21070.894220999973,,,,0.375,0.1947012409988182,0.5192033093301818,,0.0,inf,0.6723118942379243,0.0,,
+exp5c_willow_large_qvm,trap1_2hop,20,4,2,penalty_qubo_x_qaoa_p2,willow_pink_gpu_traj,2,1510.0,312.0,,165584.69133649996,,,,0.0625,0.028571759060373826,0.4535086475247074,,0.0,inf,0.5199793701045013,0.0,,
+exp5c_willow_large_qvm,frustrated,20,4,2,qbridge_p2,willow_pink_gpu_traj,2,276.0,30.5,,37648.22298900003,,,,0.375,0.13107159970374593,0.3432542946547894,,0.0,inf,0.5197114426649774,0.0,,
+exp5c_willow_large_qvm,frustrated,20,4,2,penalty_qubo_x_qaoa_p2,willow_pink_gpu_traj,2,1421.5,280.5,,159560.120955,,,,0.10416666666666666,0.033713615504640845,0.33551175638023,,0.0,inf,0.4216745153886445,0.0,,
+exp5c_willow_large_qvm,trap1_2hop,24,4,2,qbridge_p2,willow_pink_gpu_traj,1,232.0,0.0,,97550.38805200002,,,,0.5,0.25966619569108995,0.5193323913821799,,0.0,inf,0.6039567441259636,0.0,,
+exp5c_willow_large_qvm,trap1_2hop,24,4,2,penalty_qubo_x_qaoa_p2,willow_pink_gpu_traj,1,2269.0,461.0,,1240152.8022369999,,,,0.0,0.0,0.0,,0.0,inf,0.0,0.0,,

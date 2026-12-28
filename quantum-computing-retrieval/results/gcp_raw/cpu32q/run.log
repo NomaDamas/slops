@@ -1,0 +1,157 @@
++ export HOME=/tmp/docker-home
++ HOME=/tmp/docker-home
++ mkdir -p /tmp/docker-home /tmp/exp5_32q
++ docker-credential-gcr configure-docker --registries=us-central1-docker.pkg.dev
+Configuring supplied registries....
+Adding config for registries: us-central1-docker.pkg.dev
+/tmp/docker-home/.docker/config.json configured to use this credential helper for GCR registries
++ docker pull us-central1-docker.pkg.dev/<gcp-project>/qbridge-cuquantum/qbridge-exp5:latest
+latest: Pulling from <gcp-project>/qbridge-cuquantum/qbridge-exp5
+7478e0ac0f23: Pulling fs layer
+df2824ac310a: Pulling fs layer
+16e8a5a726fd: Pulling fs layer
+af813042aa5b: Pulling fs layer
+150ae9de14cf: Pulling fs layer
+ed090066e06c: Pulling fs layer
+835e4741a0ed: Pulling fs layer
+6aee6792f0ce: Pulling fs layer
+18ef190c1b6c: Pulling fs layer
+28ca533fb2ea: Pulling fs layer
+a9d18e2a3d74: Pulling fs layer
+c85f7403c023: Pulling fs layer
+58186885cdca: Pulling fs layer
+f8de11814f70: Pulling fs layer
+a0129c02887b: Pulling fs layer
+1ceb5311462e: Pulling fs layer
+fb6cf44df115: Pulling fs layer
+ae24f2ec045b: Pulling fs layer
+72401219af32: Pulling fs layer
+c0cedb277293: Pulling fs layer
+700c1cb63b05: Pulling fs layer
+beaf49f1e69c: Pulling fs layer
+150ae9de14cf: Waiting
+18ef190c1b6c: Waiting
+835e4741a0ed: Waiting
+fb6cf44df115: Waiting
+ae24f2ec045b: Waiting
+ed090066e06c: Waiting
+6aee6792f0ce: Waiting
+a9d18e2a3d74: Waiting
+c85f7403c023: Waiting
+f8de11814f70: Waiting
+28ca533fb2ea: Waiting
+72401219af32: Waiting
+1ceb5311462e: Waiting
+58186885cdca: Waiting
+c0cedb277293: Waiting
+beaf49f1e69c: Waiting
+700c1cb63b05: Waiting
+af813042aa5b: Waiting
+a0129c02887b: Waiting
+df2824ac310a: Verifying Checksum
+df2824ac310a: Download complete
+af813042aa5b: Download complete
+7478e0ac0f23: Verifying Checksum
+7478e0ac0f23: Download complete
+16e8a5a726fd: Verifying Checksum
+16e8a5a726fd: Download complete
+150ae9de14cf: Download complete
+835e4741a0ed: Verifying Checksum
+835e4741a0ed: Download complete
+6aee6792f0ce: Verifying Checksum
+6aee6792f0ce: Download complete
+18ef190c1b6c: Verifying Checksum
+18ef190c1b6c: Download complete
+a9d18e2a3d74: Download complete
+7478e0ac0f23: Pull complete
+df2824ac310a: Pull complete
+28ca533fb2ea: Verifying Checksum
+28ca533fb2ea: Download complete
+58186885cdca: Verifying Checksum
+58186885cdca: Download complete
+c85f7403c023: Verifying Checksum
+c85f7403c023: Download complete
+16e8a5a726fd: Pull complete
+af813042aa5b: Pull complete
+150ae9de14cf: Pull complete
+a0129c02887b: Verifying Checksum
+a0129c02887b: Download complete
+1ceb5311462e: Download complete
+fb6cf44df115: Verifying Checksum
+fb6cf44df115: Download complete
+ae24f2ec045b: Verifying Checksum
+ae24f2ec045b: Download complete
+72401219af32: Verifying Checksum
+72401219af32: Download complete
+c0cedb277293: Verifying Checksum
+c0cedb277293: Download complete
+700c1cb63b05: Verifying Checksum
+700c1cb63b05: Download complete
+beaf49f1e69c: Download complete
+ed090066e06c: Verifying Checksum
+ed090066e06c: Download complete
+f8de11814f70: Verifying Checksum
+f8de11814f70: Download complete
+ed090066e06c: Pull complete
+835e4741a0ed: Pull complete
+6aee6792f0ce: Pull complete
+18ef190c1b6c: Pull complete
+28ca533fb2ea: Pull complete
+a9d18e2a3d74: Pull complete
+c85f7403c023: Pull complete
+58186885cdca: Pull complete
+f8de11814f70: Pull complete
+a0129c02887b: Pull complete
+1ceb5311462e: Pull complete
+fb6cf44df115: Pull complete
+ae24f2ec045b: Pull complete
+72401219af32: Pull complete
+c0cedb277293: Pull complete
+700c1cb63b05: Pull complete
+beaf49f1e69c: Pull complete
+Digest: sha256:a350391e6935e68603e418b432e645646f5994e1bd8f8e9bd412a3741627de57
+Status: Downloaded newer image for us-central1-docker.pkg.dev/<gcp-project>/qbridge-cuquantum/qbridge-exp5:latest
+us-central1-docker.pkg.dev/<gcp-project>/qbridge-cuquantum/qbridge-exp5:latest
++ docker run --rm -v /tmp/exp5_32q:/out us-central1-docker.pkg.dev/<gcp-project>/qbridge-cuquantum/qbridge-exp5:latest python -u experiments/run_exp5_gcp_cuquantum.py --mode cpu32q --cpu-threads 22 --shots 1024 --output-dir /out
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.6.3
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+/opt/venv/lib/python3.12/site-packages/dimod/generators/random.py:518: SyntaxWarning: invalid escape sequence '\p'
+  power-law, inversely proportional to their magnitude :math:`P(value) \propto 1/|value|`. As a result,
+Exp 5 Starting | mode=cpu32q | backend=numpy_cpu | GPU=CPU (0.0/0.0 GiB) | max_qubits=12 | diag=[]
++ docker run --rm -v /tmp/exp5_32q:/out -v /var/log/exp5_32q.log:/tmp/run.log:ro us-central1-docker.pkg.dev/<gcp-project>/qbridge-cuquantum/qbridge-exp5:latest python -c 'from google.cloud import storage; import glob, os; c=storage.Client(); b=c.bucket('\''<gcp-bucket>'\''); [b.blob('\''cpu32q/'\''+os.path.basename(p)).upload_from_filename(p) for p in glob.glob('\''/out/*'\'')+['\''/tmp/run.log'\'']]; print('\''UPLOADED_CPU32Q_OK'\'')'
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.6.3
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+

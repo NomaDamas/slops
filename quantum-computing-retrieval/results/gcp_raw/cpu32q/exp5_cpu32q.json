@@ -1,0 +1,58 @@
+{
+  "experiment": "exp5_cpu32q",
+  "mode": "cpu32q",
+  "hardware": {
+    "has_cuda_gpu": false,
+    "gpu_name": "CPU",
+    "compute_capability": "",
+    "multiprocessors": 0,
+    "vram_free_gib": 0.0,
+    "vram_total_gib": 0.0,
+    "auto_max_qubits": 12,
+    "cupy_version": "14.3.0",
+    "custatevec_api": "cuquantum.bindings.custatevec"
+  },
+  "active_engine_backend": "numpy_cpu",
+  "engine_init_diagnostics": [],
+  "effective_max_qubits": 12,
+  "zero_polishing_enforced": true,
+  "zero_leakage_enforced": true,
+  "shots_config": {
+    "full_hilbert_shots": 1024,
+    "willow_m20_shots": 512,
+    "willow_m24_shots": 256
+  },
+  "exp5_cpu32q_bonus": {
+    "records": [
+      {
+        "num_qubits": 32,
+        "budget_k": 5,
+        "hilbert_dim": 4294967296,
+        "subspace_dim": 201376,
+        "p_layers": 2,
+        "method": "qbridge_p2_qsim_avx512",
+        "backend": "qsimcirq_cpu_22t",
+        "wall_time_ms": 230235.837737,
+        "feasible_rate": 1.0,
+        "rho_raw": 0.5053434859472823,
+        "best_of_shots_ratio": 0.7822101232600419,
+        "optimal_hit_probability": 0.0
+      },
+      {
+        "num_qubits": 32,
+        "budget_k": 5,
+        "hilbert_dim": 4294967296,
+        "subspace_dim": 201376,
+        "p_layers": 3,
+        "method": "qbridge_p3_qsim_avx512",
+        "backend": "qsimcirq_cpu_22t",
+        "wall_time_ms": 321584.55354399997,
+        "feasible_rate": 1.0,
+        "rho_raw": 0.5076439357513187,
+        "best_of_shots_ratio": 0.8851131312388965,
+        "optimal_hit_probability": 0.0
+      }
+    ]
+  },
+  "total_runtime_seconds": 630.5117610030001
+}

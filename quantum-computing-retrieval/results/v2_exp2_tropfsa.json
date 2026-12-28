@@ -1,0 +1,855 @@
+{
+  "metadata": {
+    "architecture": "Trop-FSA (Classical Algebraic Tropical-Semiring Thresholded Non-Commutative Late-Interaction Automaton)",
+    "quantum_washing_disclaimer": "100% classical algebraic automaton over frozen multi-vector token embeddings; zero MPS entanglement claims and zero ColBERT compression claims.",
+    "colbert_backbone": "lightonai/GTE-ModernColBERT-v1",
+    "cross_encoder_baseline": "BAAI/bge-reranker-v2-m3",
+    "biencoder_baseline": "BAAI/bge-small-en-v1.5",
+    "extra_index_metadata": "2 bits/token (1-bit clause delimiter + 1-bit lexical negation cue = 0.25 bytes/token, <0.75% of ColBERTv2 34 B/tok)",
+    "device": "cpu",
+    "num_threads": 4,
+    "total_wall_clock_seconds": 1042.1802896249574
+  },
+  "exp2a_nevir": {
+    "dataset": "orionweller/NevIR",
+    "n_validation_pairs": 225,
+    "n_test_pairs": 1383,
+    "n_explicit_neg_test_pairs": 839,
+    "n_xor_neg_test_pairs": 723,
+    "random_baseline_pairwise_accuracy": 0.25,
+    "calibration_strictly_on_validation": {
+      "signed_maxsim_neg_weight": 0.75,
+      "signed_maxsim_val_acc": 0.36,
+      "excise_tau": 0.55,
+      "excise_beta": 1.0,
+      "excise_val_acc": 0.36,
+      "trop_fsa_tau_veto": 0.72,
+      "trop_fsa_beta_veto": 0.5,
+      "trop_fsa_alpha_neg_match": 0.35,
+      "trop_fsa_gamma_doc_neg": 0.85,
+      "trop_fsa_val_acc": 0.40444444444444444
+    },
+    "test_doc_encode_total_ms": 130584.50891589746,
+    "test_query_encode_ms_per_query": 6.45168944324595,
+    "parse_stats_test": {
+      "total_queries": 2766,
+      "mode_counts": {
+        "D1_POSITIVE": 1811,
+        "D2_GLOBAL_EXCLUSION": 3,
+        "D3_ASYMMETRIC_ORDER": 0,
+        "D4_SCOPED_NEGATION": 952
+      },
+      "mode_fractions": {
+        "D1_POSITIVE": 0.6547360809833694,
+        "D2_GLOBAL_EXCLUSION": 0.0010845986984815619,
+        "D3_ASYMMETRIC_ORDER": 0.0,
+        "D4_SCOPED_NEGATION": 0.34417932031814896
+      },
+      "mean_parse_ms": 0.011700208535228013,
+      "p95_parse_ms": 0.021583400666713715,
+      "total_parse_ms": 32.362776808440685
+    },
+    "methods": {
+      "GTE-ModernColBERT-v1 (MaxSim)": {
+        "pairwise_accuracy": 0.2762111352133044,
+        "q1_accuracy": 0.690527838033261,
+        "q2_accuracy": 0.5372378886478669,
+        "explicit_neg_subset_accuracy": 0.2562574493444577,
+        "xor_neg_subset_accuracy": 0.2517289073305671,
+        "score_only_ms_per_query": 0.04025149130176912,
+        "end_to_end_ms_per_query": 6.503641143082947
+      },
+      "Raw Sum-Product MPO-FSA": {
+        "pairwise_accuracy": 0.26247288503253796,
+        "q1_accuracy": 0.4497469269703543,
+        "q2_accuracy": 0.5683297180043384,
+        "explicit_neg_subset_accuracy": 0.4266984505363528,
+        "xor_neg_subset_accuracy": 0.49239280774550487,
+        "score_only_ms_per_query": 0.047370887564162543,
+        "end_to_end_ms_per_query": 6.51076053934534
+      },
+      "Widdows (2003) Orthogonal Subspace": {
+        "pairwise_accuracy": 0.2545191612436732,
+        "q1_accuracy": 0.5835140997830802,
+        "q2_accuracy": 0.5300072306579898,
+        "explicit_neg_subset_accuracy": 0.3110846245530393,
+        "xor_neg_subset_accuracy": 0.338865836791148,
+        "score_only_ms_per_query": 0.013753811344612102,
+        "end_to_end_ms_per_query": 6.47714346312579
+      },
+      "UMass Signed MaxSim (arXiv:2607.05803)": {
+        "pairwise_accuracy": 0.33405639913232105,
+        "q1_accuracy": 0.6319595083152567,
+        "q2_accuracy": 0.6052060737527115,
+        "explicit_neg_subset_accuracy": 0.35160905840286055,
+        "xor_neg_subset_accuracy": 0.3706777316735823,
+        "score_only_ms_per_query": 0.04254040129506989,
+        "end_to_end_ms_per_query": 6.505930053076248
+      },
+      "EXCISE Intervention (arXiv:2608.05497)": {
+        "pairwise_accuracy": 0.35502530730296455,
+        "q1_accuracy": 0.5958062183658713,
+        "q2_accuracy": 0.6073752711496746,
+        "explicit_neg_subset_accuracy": 0.38617401668653156,
+        "xor_neg_subset_accuracy": 0.43291839557399725,
+        "score_only_ms_per_query": 0.0720974331484624,
+        "end_to_end_ms_per_query": 6.53548708492964
+      },
+      "Trop-FSA (Ours)": {
+        "pairwise_accuracy": 0.36948662328271875,
+        "q1_accuracy": 0.6861894432393347,
+        "q2_accuracy": 0.5755603759942155,
+        "explicit_neg_subset_accuracy": 0.4100119189511323,
+        "xor_neg_subset_accuracy": 0.43983402489626555,
+        "score_only_ms_per_query": 0.14698927442927726,
+        "end_to_end_ms_per_query": 6.610378926210455
+      },
+      "BAAI/bge-reranker-v2-m3 (568M CE)": {
+        "pairwise_accuracy": 0.4345625451916124,
+        "q1_accuracy": 0.8156182212581344,
+        "q2_accuracy": 0.5827910339840926,
+        "explicit_neg_subset_accuracy": 0.38855780691299163,
+        "xor_neg_subset_accuracy": 0.3900414937759336,
+        "score_only_ms_per_query": 205.86715112074964,
+        "end_to_end_ms_per_query": 205.86715112074964
+      }
+    },
+    "mcnemar_trop_fsa_vs": {
+      "GTE-ModernColBERT-v1 (MaxSim)": {
+        "all_test": {
+          "n_total": 1383,
+          "n_both_right": 304,
+          "n_a_only_wins": 207,
+          "n_b_only_wins": 78,
+          "n_both_wrong": 794,
+          "delta_accuracy": 0.09327548806941433,
+          "p_value": 1.1865866921673046e-14
+        },
+        "explicit_neg_subset": {
+          "n_total": 839,
+          "n_both_right": 137,
+          "n_a_only_wins": 207,
+          "n_b_only_wins": 78,
+          "n_both_wrong": 417,
+          "delta_accuracy": 0.1537544696066746,
+          "p_value": 1.1865866921673046e-14
+        }
+      },
+      "Raw Sum-Product MPO-FSA": {
+        "all_test": {
+          "n_total": 1383,
+          "n_both_right": 155,
+          "n_a_only_wins": 356,
+          "n_b_only_wins": 208,
+          "n_both_wrong": 664,
+          "delta_accuracy": 0.10701373825018079,
+          "p_value": 4.821418075516834e-10
+        },
+        "explicit_neg_subset": {
+          "n_total": 839,
+          "n_both_right": 153,
+          "n_a_only_wins": 191,
+          "n_b_only_wins": 205,
+          "n_both_wrong": 290,
+          "delta_accuracy": -0.016686531585220488,
+          "p_value": 0.5136303998541731
+        }
+      },
+      "Widdows (2003) Orthogonal Subspace": {
+        "all_test": {
+          "n_total": 1383,
+          "n_both_right": 195,
+          "n_a_only_wins": 316,
+          "n_b_only_wins": 157,
+          "n_both_wrong": 715,
+          "delta_accuracy": 0.11496746203904556,
+          "p_value": 2.2347052835977193e-13
+        },
+        "explicit_neg_subset": {
+          "n_total": 839,
+          "n_both_right": 150,
+          "n_a_only_wins": 194,
+          "n_b_only_wins": 111,
+          "n_both_wrong": 384,
+          "delta_accuracy": 0.098927294398093,
+          "p_value": 2.323478121606319e-06
+        }
+      },
+      "UMass Signed MaxSim (arXiv:2607.05803)": {
+        "all_test": {
+          "n_total": 1383,
+          "n_both_right": 373,
+          "n_a_only_wins": 138,
+          "n_b_only_wins": 89,
+          "n_both_wrong": 783,
+          "delta_accuracy": 0.035430224150397704,
+          "p_value": 0.0013898648592768138
+        },
+        "explicit_neg_subset": {
+          "n_total": 839,
+          "n_both_right": 206,
+          "n_a_only_wins": 138,
+          "n_b_only_wins": 89,
+          "n_both_wrong": 406,
+          "delta_accuracy": 0.05840286054827176,
+          "p_value": 0.0013898648592768138
+        }
+      },
+      "EXCISE Intervention (arXiv:2608.05497)": {
+        "all_test": {
+          "n_total": 1383,
+          "n_both_right": 408,
+          "n_a_only_wins": 103,
+          "n_b_only_wins": 83,
+          "n_both_wrong": 789,
+          "delta_accuracy": 0.014461315979754197,
+          "p_value": 0.16339823196739328
+        },
+        "explicit_neg_subset": {
+          "n_total": 839,
+          "n_both_right": 241,
+          "n_a_only_wins": 103,
+          "n_b_only_wins": 83,
+          "n_both_wrong": 412,
+          "delta_accuracy": 0.023837902264600752,
+          "p_value": 0.16339823196739328
+        }
+      },
+      "BAAI/bge-reranker-v2-m3 (568M CE)": {
+        "all_test": {
+          "n_total": 1383,
+          "n_both_right": 300,
+          "n_a_only_wins": 211,
+          "n_b_only_wins": 301,
+          "n_both_wrong": 571,
+          "delta_accuracy": -0.06507592190889366,
+          "p_value": 8.058693085906343e-05
+        },
+        "explicit_neg_subset": {
+          "n_total": 839,
+          "n_both_right": 178,
+          "n_a_only_wins": 166,
+          "n_b_only_wins": 148,
+          "n_both_wrong": 347,
+          "delta_accuracy": 0.021454112038140682,
+          "p_value": 0.33738540335026496
+        }
+      }
+    },
+    "calibrated_config": {
+      "tau_veto": 0.72,
+      "beta_veto": 0.5,
+      "alpha_neg_match": 0.35,
+      "gamma_doc_neg": 0.85,
+      "tau_order": 0.82,
+      "gamma_order": 0.92,
+      "signed_maxsim_weight": 0.75,
+      "excise_tau": 0.55,
+      "excise_beta": 1.0
+    }
+  },
+  "exp2b_compositional": {
+    "parse_stats": {
+      "total_queries": 320,
+      "mode_counts": {
+        "D1_POSITIVE": 0,
+        "D2_GLOBAL_EXCLUSION": 60,
+        "D3_ASYMMETRIC_ORDER": 260,
+        "D4_SCOPED_NEGATION": 0
+      },
+      "mode_fractions": {
+        "D1_POSITIVE": 0.0,
+        "D2_GLOBAL_EXCLUSION": 0.1875,
+        "D3_ASYMMETRIC_ORDER": 0.8125,
+        "D4_SCOPED_NEGATION": 0.0
+      },
+      "mean_parse_ms": 0.005094955122331157,
+      "p95_parse_ms": 0.008171156514436008,
+      "total_parse_ms": 1.6303856391459703
+    },
+    "suites": {
+      "asymmetric_role_swaps": {
+        "meta": {
+          "n_pairs": 100,
+          "mean_pos_doc_tokens": 14.75,
+          "mean_neg_doc_tokens": 14.75
+        },
+        "methods": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 6.945697345733643,
+            "mean_neg_score": 6.932941150665283,
+            "mean_margin": 0.012756195068359375,
+            "relative_margin": 0.0018365607416215245,
+            "score_only_ms_per_query": 0.009348329622298479
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "accuracy": 1.0,
+            "mean_pos_score": 77.26896848753711,
+            "mean_neg_score": 75.15628883580125,
+            "mean_margin": 2.112679651735859,
+            "relative_margin": 0.027341890193300807,
+            "score_only_ms_per_query": 0.033850420732051134
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "accuracy": 0.63,
+            "mean_pos_score": 0.9380618292093277,
+            "mean_neg_score": 0.9379053437709808,
+            "mean_margin": 0.00015648543834686279,
+            "relative_margin": 0.00016681782956545259,
+            "score_only_ms_per_query": 0.0015758303925395012
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 6.945697345733643,
+            "mean_neg_score": 6.932941150665283,
+            "mean_margin": 0.012756195068359375,
+            "relative_margin": 0.0018365607416215245,
+            "score_only_ms_per_query": 0.008753330912441015
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 6.945697345733643,
+            "mean_neg_score": 6.932941150665283,
+            "mean_margin": 0.012756195068359375,
+            "relative_margin": 0.0018365607416215245,
+            "score_only_ms_per_query": 0.008335001766681671
+          },
+          "Trop-FSA (Ours)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 0.1908212349814548,
+            "mean_neg_score": 0.004560083518208103,
+            "mean_margin": 0.18626115146324668,
+            "relative_margin": 0.9761028508244836,
+            "score_only_ms_per_query": 0.04818334011361003
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "accuracy": 0.99,
+            "mean_pos_score": 3.936224803365767,
+            "mean_neg_score": 0.14037503845989704,
+            "mean_margin": 3.79584976490587,
+            "relative_margin": 0.9643376469911307,
+            "score_only_ms_per_query": 36.07361666159704
+          }
+        },
+        "mcnemar_trop_fsa_vs": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "n_total": 100,
+            "n_both_right": 100,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "n_total": 100,
+            "n_both_right": 100,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "n_total": 100,
+            "n_both_right": 63,
+            "n_a_only_wins": 37,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.37,
+            "p_value": 1.4551915228366852e-11
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "n_total": 100,
+            "n_both_right": 100,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "n_total": 100,
+            "n_both_right": 100,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "n_total": 100,
+            "n_both_right": 99,
+            "n_a_only_wins": 1,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.010000000000000009,
+            "p_value": 1.0
+          }
+        }
+      },
+      "cross_clause_boundary_traps": {
+        "meta": {
+          "n_pairs": 100,
+          "mean_pos_doc_tokens": 13.21,
+          "mean_neg_doc_tokens": 19.49
+        },
+        "methods": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "accuracy": 0.98,
+            "mean_pos_score": 6.8287342929840085,
+            "mean_neg_score": 6.805488996505737,
+            "mean_margin": 0.023245296478271484,
+            "relative_margin": 0.0034040417273453116,
+            "score_only_ms_per_query": 0.009989161044359207
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "accuracy": 0.22,
+            "mean_pos_score": 33.438306956849075,
+            "mean_neg_score": 35.59619778266609,
+            "mean_margin": -2.157890825817018,
+            "relative_margin": -0.06453349532922505,
+            "score_only_ms_per_query": 0.0333437486551702
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "accuracy": 1.0,
+            "mean_pos_score": 0.9397858810424805,
+            "mean_neg_score": 0.9324776029586792,
+            "mean_margin": 0.007308278083801269,
+            "relative_margin": 0.007776535305780945,
+            "score_only_ms_per_query": 0.0012270803563296795
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "accuracy": 0.98,
+            "mean_pos_score": 6.8287342929840085,
+            "mean_neg_score": 6.805488996505737,
+            "mean_margin": 0.023245296478271484,
+            "relative_margin": 0.0034040417273453116,
+            "score_only_ms_per_query": 0.008742499630898237
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "accuracy": 0.98,
+            "mean_pos_score": 6.8287342929840085,
+            "mean_neg_score": 6.805488996505737,
+            "mean_margin": 0.023245296478271484,
+            "relative_margin": 0.0034040417273453116,
+            "score_only_ms_per_query": 0.0082145887427032
+          },
+          "Trop-FSA (Ours)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 0.16514335154567658,
+            "mean_neg_score": 0.007595404190227301,
+            "mean_margin": 0.15754794735544927,
+            "relative_margin": 0.9540072057449644,
+            "score_only_ms_per_query": 0.048909580800682306
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "accuracy": 0.94,
+            "mean_pos_score": 4.811377239227295,
+            "mean_neg_score": 2.3957453261688353,
+            "mean_margin": 2.41563191305846,
+            "relative_margin": 0.5020666210422546,
+            "score_only_ms_per_query": 31.54506665887311
+          }
+        },
+        "mcnemar_trop_fsa_vs": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "n_total": 100,
+            "n_both_right": 98,
+            "n_a_only_wins": 2,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.020000000000000018,
+            "p_value": 0.5
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "n_total": 100,
+            "n_both_right": 22,
+            "n_a_only_wins": 78,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.78,
+            "p_value": 6.617444900424222e-24
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "n_total": 100,
+            "n_both_right": 100,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "n_total": 100,
+            "n_both_right": 98,
+            "n_a_only_wins": 2,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.020000000000000018,
+            "p_value": 0.5
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "n_total": 100,
+            "n_both_right": 98,
+            "n_a_only_wins": 2,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.020000000000000018,
+            "p_value": 0.5
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "n_total": 100,
+            "n_both_right": 94,
+            "n_a_only_wins": 6,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.06000000000000005,
+            "p_value": 0.03125
+          }
+        }
+      },
+      "exclusion_length_bias": {
+        "meta": {
+          "n_pairs": 60,
+          "mean_pos_doc_tokens": 165.46666666666667,
+          "mean_neg_doc_tokens": 17.533333333333335
+        },
+        "methods": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "accuracy": 0.0,
+            "mean_pos_score": 9.834960556030273,
+            "mean_neg_score": 9.960930188496908,
+            "mean_margin": -0.12596963246663412,
+            "relative_margin": -0.012808351568771387,
+            "score_only_ms_per_query": 0.01976458200563987
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "accuracy": 0.0,
+            "mean_pos_score": 5.630690127766578e-49,
+            "mean_neg_score": 3.2372026621272623e-06,
+            "mean_margin": -3.2372026621272623e-06,
+            "relative_margin": -3237202.6621272624,
+            "score_only_ms_per_query": 0.05098610029866298
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "accuracy": 1.0,
+            "mean_pos_score": 0.40133154193560283,
+            "mean_neg_score": 0.37932775616645814,
+            "mean_margin": 0.022003785769144694,
+            "relative_margin": 0.05482695345354986,
+            "score_only_ms_per_query": 0.019812498552103836
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 3.2572583317756654,
+            "mean_neg_score": 3.0936502595742543,
+            "mean_margin": 0.16360807220141094,
+            "relative_margin": 0.05022876773553959,
+            "score_only_ms_per_query": 0.03335973403106133
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 1.8938227475964917,
+            "mean_neg_score": 1.0082097349747168,
+            "mean_margin": 0.8856130126217749,
+            "relative_margin": 0.46763247180642087,
+            "score_only_ms_per_query": 0.04540208028629422
+          },
+          "Trop-FSA (Ours)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 3.822183472604689,
+            "mean_neg_score": 2.713595909449333,
+            "mean_margin": 1.1085875631553572,
+            "relative_margin": 0.2900403842727861,
+            "score_only_ms_per_query": 0.09030625224113464
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "accuracy": 0.9166666666666666,
+            "mean_pos_score": 0.5986284033705791,
+            "mean_neg_score": -0.8863690515359243,
+            "mean_margin": 1.4849974549065033,
+            "relative_margin": 2.4806665479706953,
+            "score_only_ms_per_query": 180.72443888134634
+          }
+        },
+        "mcnemar_trop_fsa_vs": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "n_total": 60,
+            "n_both_right": 0,
+            "n_a_only_wins": 60,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 1.0,
+            "p_value": 1.734723475976807e-18
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "n_total": 60,
+            "n_both_right": 0,
+            "n_a_only_wins": 60,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 1.0,
+            "p_value": 1.734723475976807e-18
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "n_total": 60,
+            "n_both_right": 60,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "n_total": 60,
+            "n_both_right": 60,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "n_total": 60,
+            "n_both_right": 60,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "n_total": 60,
+            "n_both_right": 55,
+            "n_a_only_wins": 5,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.08333333333333337,
+            "p_value": 0.0625
+          }
+        }
+      },
+      "centroid_spike_attack": {
+        "meta": {
+          "n_pairs": 60,
+          "mean_pos_doc_tokens": 14.716666666666667,
+          "mean_neg_doc_tokens": 27.166666666666668
+        },
+        "methods": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "accuracy": 0.6833333333333333,
+            "mean_pos_score": 7.028505722681682,
+            "mean_neg_score": 7.007201059659322,
+            "mean_margin": 0.021304663022359213,
+            "relative_margin": 0.003031179579694614,
+            "score_only_ms_per_query": 0.012238886362562576
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "accuracy": 0.06666666666666667,
+            "mean_pos_score": 76.54828958339134,
+            "mean_neg_score": 220.15822755930103,
+            "mean_margin": -143.60993797590973,
+            "relative_margin": -1.8760698476412294,
+            "score_only_ms_per_query": 0.04022984843080243
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "accuracy": 1.0,
+            "mean_pos_score": 0.9387840241193771,
+            "mean_neg_score": 0.9004284918308259,
+            "mean_margin": 0.03835553228855133,
+            "relative_margin": 0.0408566095109368,
+            "score_only_ms_per_query": 0.0010298681445419788
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "accuracy": 0.6833333333333333,
+            "mean_pos_score": 7.028505722681682,
+            "mean_neg_score": 7.007201059659322,
+            "mean_margin": 0.021304663022359213,
+            "relative_margin": 0.003031179579694614,
+            "score_only_ms_per_query": 0.011297916838278374
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "accuracy": 0.6833333333333333,
+            "mean_pos_score": 7.028505722681682,
+            "mean_neg_score": 7.007201059659322,
+            "mean_margin": 0.021304663022359213,
+            "relative_margin": 0.003031179579694614,
+            "score_only_ms_per_query": 0.010726383576790491
+          },
+          "Trop-FSA (Ours)": {
+            "accuracy": 1.0,
+            "mean_pos_score": 0.17408534692587876,
+            "mean_neg_score": 0.001043327842177106,
+            "mean_margin": 0.17304201908370168,
+            "relative_margin": 0.9940068026367472,
+            "score_only_ms_per_query": 0.05671388159195582
+          },
+          "BAAI/bge-reranker-v2-m3 (568M CE)": {
+            "accuracy": null,
+            "note": "Raw-text cross-encoder does not index token vectors; immune by architecture but inapplicable to vector-index spike attack."
+          }
+        },
+        "mcnemar_trop_fsa_vs": {
+          "GTE-ModernColBERT-v1 (MaxSim)": {
+            "n_total": 60,
+            "n_both_right": 41,
+            "n_a_only_wins": 19,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.31666666666666665,
+            "p_value": 3.814697265625e-06
+          },
+          "Raw Sum-Product MPO-FSA": {
+            "n_total": 60,
+            "n_both_right": 4,
+            "n_a_only_wins": 56,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.9333333333333333,
+            "p_value": 2.7755575615628914e-17
+          },
+          "Widdows (2003) Orthogonal Subspace": {
+            "n_total": 60,
+            "n_both_right": 60,
+            "n_a_only_wins": 0,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.0,
+            "p_value": 1.0
+          },
+          "UMass Signed MaxSim (arXiv:2607.05803)": {
+            "n_total": 60,
+            "n_both_right": 41,
+            "n_a_only_wins": 19,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.31666666666666665,
+            "p_value": 3.814697265625e-06
+          },
+          "EXCISE Intervention (arXiv:2608.05497)": {
+            "n_total": 60,
+            "n_both_right": 41,
+            "n_a_only_wins": 19,
+            "n_b_only_wins": 0,
+            "n_both_wrong": 0,
+            "delta_accuracy": 0.31666666666666665,
+            "p_value": 3.814697265625e-06
+          }
+        }
+      }
+    }
+  },
+  "exp2c_limit_small": {
+    "dataset": "orionweller/LIMIT-small",
+    "n_queries": 1000,
+    "n_documents": 46,
+    "parse_stats": {
+      "total_queries": 1000,
+      "mode_counts": {
+        "D1_POSITIVE": 1000,
+        "D2_GLOBAL_EXCLUSION": 0,
+        "D3_ASYMMETRIC_ORDER": 0,
+        "D4_SCOPED_NEGATION": 0
+      },
+      "mode_fractions": {
+        "D1_POSITIVE": 1.0,
+        "D2_GLOBAL_EXCLUSION": 0.0,
+        "D3_ASYMMETRIC_ORDER": 0.0,
+        "D4_SCOPED_NEGATION": 0.0
+      },
+      "mean_parse_ms": 0.004168445011600852,
+      "p95_parse_ms": 0.005169026553630827,
+      "total_parse_ms": 4.168445011600852
+    },
+    "max_abs_score_diff_trop_vs_maxsim": 0.0,
+    "methods": {
+      "BAAI/bge-small-en-v1.5 (33M Bi-Encoder)": {
+        "recall_at_2": 0.1105,
+        "recall_at_10": 0.375,
+        "ndcg_at_10": 0.2314470664345463,
+        "score_only_ms_per_query": 1.2961248341016471
+      },
+      "Raw Sum-Product MPO-FSA": {
+        "recall_at_2": 0.06,
+        "recall_at_10": 0.2335,
+        "ndcg_at_10": 0.1334598547954294,
+        "score_only_ms_per_query": 0.5460230000317097
+      },
+      "GTE-ModernColBERT-v1 (MaxSim)": {
+        "recall_at_2": 0.9975,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9992872986125897,
+        "score_only_ms_per_query": 0.49402545811608434
+      },
+      "Trop-FSA (Ours)": {
+        "recall_at_2": 0.9975,
+        "recall_at_10": 1.0,
+        "ndcg_at_10": 0.9992872986125897,
+        "score_only_ms_per_query": 0.48062454094178975,
+        "max_abs_score_diff_vs_maxsim": 0.0
+      }
+    }
+  },
+  "exp2d_beir_treccovid": {
+    "dataset": "BEIR TREC-COVID (data/beir_trec_covid_50.jsonl)",
+    "n_queries": 50,
+    "candidates_per_query": 20,
+    "n_unique_candidates": 981,
+    "doc_encode_total_ms": 61441.825583111495,
+    "query_encode_ms_per_query": 9.911310840398073,
+    "parse_stats": {
+      "total_queries": 50,
+      "mode_counts": {
+        "D1_POSITIVE": 50,
+        "D2_GLOBAL_EXCLUSION": 0,
+        "D3_ASYMMETRIC_ORDER": 0,
+        "D4_SCOPED_NEGATION": 0
+      },
+      "mode_fractions": {
+        "D1_POSITIVE": 1.0,
+        "D2_GLOBAL_EXCLUSION": 0.0,
+        "D3_ASYMMETRIC_ORDER": 0.0,
+        "D4_SCOPED_NEGATION": 0.0
+      },
+      "mean_parse_ms": 0.009871670044958591,
+      "p95_parse_ms": 0.015114957932382815,
+      "total_parse_ms": 0.4935835022479296
+    },
+    "max_abs_score_diff_trop_vs_maxsim": 0.0,
+    "speedup_trop_fsa_vs_bge_reranker_e2e": 365.8573983246433,
+    "methods": {
+      "Stage-1 Hybrid (BM25+Dense Reference)": {
+        "ndcg_at_10": 0.7017984120518412,
+        "ndcg_at_10_exp": 0.6824697166001079,
+        "p_at_10": 0.736,
+        "score_only_ms_per_query": 0.0,
+        "end_to_end_ms_per_query": 0.0
+      },
+      "GTE-ModernColBERT-v1 (MaxSim)": {
+        "ndcg_at_10": 0.7581580603226413,
+        "ndcg_at_10_exp": 0.7376142001338312,
+        "p_at_10": 0.8079999999999999,
+        "score_only_ms_per_query": 1.2612816598266363,
+        "end_to_end_ms_per_query": 11.17259250022471
+      },
+      "Trop-FSA (Ours)": {
+        "ndcg_at_10": 0.7581580603226413,
+        "ndcg_at_10_exp": 0.7376142001338312,
+        "p_at_10": 0.8079999999999999,
+        "score_only_ms_per_query": 0.4353900020942092,
+        "end_to_end_ms_per_query": 10.356572512537241,
+        "max_abs_score_diff_vs_maxsim": 0.0,
+        "ndcg_at_10_degradation_vs_maxsim": 0.0
+      },
+      "BAAI/bge-reranker-v2-m3 (568M CE)": {
+        "ndcg_at_10": 0.7772400625026025,
+        "ndcg_at_10_exp": 0.7580826755371668,
+        "p_at_10": 0.816,
+        "score_only_ms_per_query": 3789.0286749973893,
+        "end_to_end_ms_per_query": 3789.0286749973893
+      }
+    }
+  }
+}

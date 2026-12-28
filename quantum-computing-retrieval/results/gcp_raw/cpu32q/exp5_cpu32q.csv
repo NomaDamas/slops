@@ -1,0 +1,1 @@
+sub_experiment,benchmark,num_qubits,budget_k,p_layers,method,backend,num_instances,compiled_cz_gates,routed_swaps,sv_vram_gib,wall_time_ms,effective_bandwidth_gb_s,conservation_leak,subspace_overlap,survival_rate,rho_raw,rho_post,cvar_020_ratio,p_opt,tts_99,best_shot_ratio,best_shot_opt_rate,sf_em_best,sf_em_mode_valid

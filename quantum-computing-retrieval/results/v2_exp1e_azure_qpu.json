@@ -1,0 +1,1864 @@
+{
+  "experiment": "v2_exp1e_azure_qpu_as_ifpp",
+  "circuit_spec": {
+    "name": "AS-IFPP 7-Qubit Dual-Rail GHZ Witness",
+    "m": 7,
+    "active_r": 6,
+    "k": 3,
+    "duplicate_pair": [
+      0,
+      6
+    ],
+    "triadic_target": [
+      3,
+      4,
+      5
+    ],
+    "psd_ndpp_universal_ceiling": 9.0,
+    "compiled_cz_gates": 14,
+    "non_gaussian_interaction_cz": 2,
+    "routed_swaps_t_graph": 0
+  },
+  "azure_environment": {
+    "location": "westus",
+    "provider": "rigetti",
+    "plan_sku": "rigetti-pay-as-you-go",
+    "pricing_terms": "$0.02 per 10 milliseconds (rounded up) of QPU execution time; $0.00/mo base fee",
+    "physical_qpu_target": "rigetti.qpu.cepheus-1-108q",
+    "simulator_target": "rigetti.sim.qvm",
+    "qir_note": "Free QVM validation identified an LLVM bitcode signature incompatibility in azure-quantum/qdk QIR text output against Rigetti qcs-sdk-qir; native rigetti.quil.v1 with skipQuilc=False succeeded cleanly and returns exact per-shot ro[0..6] bitstrings."
+  },
+  "local_equivalence_verification": [
+    {
+      "variant": "state_compiled_7cz",
+      "theta": 0.15,
+      "state_fidelity_vs_ifpp_py": 1.0,
+      "max_prob_diff_qiskit_vs_cirq": 4.996003610813204e-16,
+      "max_prob_diff_quil_vs_cirq": 3.3306690738754696e-16,
+      "ideal_p_tri": 0.02233175543719699,
+      "ideal_p_dup": 0.0,
+      "ideal_r3": 2005.184199593117,
+      "ideal_r2": 44.779283151845085,
+      "ideal_r3_over_max1_r2": 44.779283151845085,
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 13,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "mode_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "variant": "state_compiled_7cz",
+      "theta": 0.2,
+      "state_fidelity_vs_ifpp_py": 1.0000000000000004,
+      "max_prob_diff_qiskit_vs_cirq": 4.440892098500626e-16,
+      "max_prob_diff_quil_vs_cirq": 4.440892098500626e-16,
+      "ideal_p_tri": 0.039469502998557456,
+      "ideal_p_dup": 0.0,
+      "ideal_r3": 641.9137587684529,
+      "ideal_r2": 25.336017026526743,
+      "ideal_r3_over_max1_r2": 25.336017026526736,
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 13,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "mode_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "variant": "state_compiled_7cz_t1t2",
+      "theta": 0.15,
+      "state_fidelity_vs_ifpp_py": 1.0,
+      "max_prob_diff_qiskit_vs_cirq": 4.996003610813204e-16,
+      "max_prob_diff_quil_vs_cirq": 3.3306690738754696e-16,
+      "ideal_p_tri": 0.02233175543719699,
+      "ideal_p_dup": 0.0,
+      "ideal_r3": 2005.184199593117,
+      "ideal_r2": 44.779283151845085,
+      "ideal_r3_over_max1_r2": 44.779283151845085,
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 11,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "mode_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "variant": "state_compiled_7cz_t1t2",
+      "theta": 0.2,
+      "state_fidelity_vs_ifpp_py": 1.0000000000000004,
+      "max_prob_diff_qiskit_vs_cirq": 4.440892098500626e-16,
+      "max_prob_diff_quil_vs_cirq": 4.440892098500626e-16,
+      "ideal_p_tri": 0.039469502998557456,
+      "ideal_p_dup": 0.0,
+      "ideal_r3": 641.9137587684529,
+      "ideal_r2": 25.336017026526743,
+      "ideal_r3_over_max1_r2": 25.336017026526736,
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 11,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "mode_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "variant": "unitary_14cz",
+      "theta": 0.15,
+      "state_fidelity_vs_ifpp_py": 0.9999999999999991,
+      "max_prob_diff_qiskit_vs_cirq": 1.0755285551056204e-16,
+      "max_prob_diff_quil_vs_cirq": 9.43689570931383e-16,
+      "ideal_p_tri": 0.02233175543719699,
+      "ideal_p_dup": 0.0,
+      "ideal_r3": 2005.184199593117,
+      "ideal_r2": 44.779283151845085,
+      "ideal_r3_over_max1_r2": 44.779283151845085,
+      "gate_counts": {
+        "compiled_cz": 14,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 15,
+        "quil_gate_lines": 116,
+        "logical_swaps": 0
+      },
+      "mode_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "variant": "unitary_14cz",
+      "theta": 0.2,
+      "state_fidelity_vs_ifpp_py": 0.9999999999999993,
+      "max_prob_diff_qiskit_vs_cirq": 9.43689570931383e-16,
+      "max_prob_diff_quil_vs_cirq": 7.771561172376096e-16,
+      "ideal_p_tri": 0.039469502998557456,
+      "ideal_p_dup": 0.0,
+      "ideal_r3": 641.9137587684529,
+      "ideal_r2": 25.336017026526743,
+      "ideal_r3_over_max1_r2": 25.336017026526736,
+      "gate_counts": {
+        "compiled_cz": 14,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 15,
+        "quil_gate_lines": 116,
+        "logical_swaps": 0
+      },
+      "mode_edges": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  ],
+  "qvm_simulator_runs": [
+    {
+      "label": "as-ifpp-7q-qvm-state_compiled_7cz_t1t2-th15",
+      "variant": "state_compiled_7cz_t1t2",
+      "target": "rigetti.sim.qvm",
+      "is_physical_qpu": 0,
+      "theta": 0.15,
+      "shots": 8192,
+      "submitted_local_utc": "2026-12-27T17:52:58.186816+00:00",
+      "completed_local_utc": "2026-12-27T17:53:12.060949+00:00",
+      "wall_clock_seconds": 13.874068040866405,
+      "bit_order_convention": "ro[0..6] = (a0, b0, c0, a1, b1, c1, a0p); duplicate pair = (0, 6); triadic target = (3, 4, 5)",
+      "rewiring_pragma": "PARTIAL",
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 11,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "ideal": {
+        "p_tri": 0.02233175543719699,
+        "p_dup": 0.0,
+        "r3": 2005.184199593117,
+        "r2": 44.779283151845085,
+        "r3_over_max1_r2": 44.779283151845085
+      },
+      "azure_job": {
+        "job_id": "59dd8d54-021e-11f2-a21a-7d3e76f83e73",
+        "job_name": "as-ifpp-7q-qvm-state_compiled_7cz_t1t2-th15",
+        "provider_id": "rigetti",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "input_data_format": "rigetti.quil.v1",
+        "output_data_format": "rigetti.quil-results.v1",
+        "input_params": {
+          "skipQuilc": 0,
+          "shots": 8192
+        },
+        "creation_time_utc": "2026-12-27T17:53:00.5005336+00:00",
+        "begin_execution_time_utc": "2026-12-27T17:53:04.0351425+00:00",
+        "end_execution_time_utc": "2026-12-27T17:53:09.5636484+00:00",
+        "last_modified_time_utc": "2026-12-27T17:53:10.6549726+00:00",
+        "error_data": null,
+        "cost_estimate_raw": {
+          "currency_code": "KRW",
+          "estimated_total_local": 0,
+          "qpu_time_centiseconds_billed": 0.0,
+          "qpu_time_centiseconds_consumed": 0.0,
+          "unit_price_local_per_10ms": 27.615,
+          "estimated_cost_usd_at_0_02_per_10ms": 0.0,
+          "implied_qpu_ms_per_shot": null
+        }
+      },
+      "metrics": {
+        "total_shots": 8192,
+        "valid_shots": 8192,
+        "survival_rate": 1.0,
+        "survival_rate_ci95": {
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "boot_std": 0.0
+        },
+        "raw": {
+          "count": 8192.0,
+          "p_tri": 0.0218505859375,
+          "p_dup": 0.0,
+          "r3": 2094.4684622827003,
+          "r2": 45.76536312849162,
+          "r3_over_max1_r2": 45.76536312849162,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.0189208984375,
+              "ci95_high": 0.02490234375,
+              "boot_std": 0.0015760644736680957
+            },
+            "p_dup": {
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "boot_std": 0.0
+            },
+            "r3": {
+              "ci95_low": 1612.5736255286429,
+              "ci95_high": 2793.2929864724247,
+              "boot_std": 309.3620643445628
+            },
+            "r2": {
+              "ci95_low": 40.15686274509804,
+              "ci95_high": 52.851612903225806,
+              "boot_std": 3.3299265875407915
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 40.15686274509804,
+              "ci95_high": 52.851612903225806,
+              "boot_std": 3.3299265875407915
+            }
+          },
+          "breaks_psd_ndpp_9x": 1,
+          "breaks_psd_ndpp_9x_ci95_low": 1
+        },
+        "postselected": {
+          "count": 8192.0,
+          "p_tri": 0.0218505859375,
+          "p_dup": 0.0,
+          "r3": 2094.4684622827003,
+          "r2": 45.76536312849162,
+          "r3_over_max1_r2": 45.76536312849162,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.0189208984375,
+              "ci95_high": 0.02490234375,
+              "boot_std": 0.0015760644736680957
+            },
+            "p_dup": {
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "boot_std": 0.0
+            },
+            "r3": {
+              "ci95_low": 1612.5736255286429,
+              "ci95_high": 2793.2929864724247,
+              "boot_std": 309.3620643445628
+            },
+            "r2": {
+              "ci95_low": 40.15686274509804,
+              "ci95_high": 52.851612903225806,
+              "boot_std": 3.3299265875407915
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 40.15686274509804,
+              "ci95_high": 52.851612903225806,
+              "boot_std": 3.3299265875407915
+            }
+          },
+          "breaks_psd_ndpp_9x": 1,
+          "breaks_psd_ndpp_9x_ci95_low": 1
+        },
+        "bootstrap_resamples": 500,
+        "bootstrap_seed": 20261227
+      },
+      "hamming_weight_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 8192,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "raw_bitstring_histogram": {
+        "1110000": 4039,
+        "0110001": 3974,
+        "0001110": 179
+      },
+      "quil_program": "PRAGMA INITIAL_REWIRING \"PARTIAL\"\nDECLARE ro BIT[7]\nRY(0.3) 4\nH 3\nCZ 3 4\nH 3\nH 5\nCZ 4 5\nH 5\nX 0\nX 1\nX 2\nCNOT 3 0\nCNOT 4 1\nCNOT 5 2\nRY(pi/4) 6\nCNOT 0 6\nRY(-pi/4) 6\nCNOT 0 6\nCNOT 6 0\nMEASURE 0 ro[0]\nMEASURE 1 ro[1]\nMEASURE 2 ro[2]\nMEASURE 3 ro[3]\nMEASURE 4 ro[4]\nMEASURE 5 ro[5]\nMEASURE 6 ro[6]\n"
+    },
+    {
+      "label": "as-ifpp-7q-qvm-state_compiled_7cz_t1t2-th20",
+      "variant": "state_compiled_7cz_t1t2",
+      "target": "rigetti.sim.qvm",
+      "is_physical_qpu": 0,
+      "theta": 0.2,
+      "shots": 8192,
+      "submitted_local_utc": "2026-12-27T17:53:13.158062+00:00",
+      "completed_local_utc": "2026-12-27T17:53:26.407629+00:00",
+      "wall_clock_seconds": 13.249504207866266,
+      "bit_order_convention": "ro[0..6] = (a0, b0, c0, a1, b1, c1, a0p); duplicate pair = (0, 6); triadic target = (3, 4, 5)",
+      "rewiring_pragma": "PARTIAL",
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 11,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "ideal": {
+        "p_tri": 0.039469502998557456,
+        "p_dup": 0.0,
+        "r3": 641.9137587684529,
+        "r2": 25.336017026526743,
+        "r3_over_max1_r2": 25.336017026526736
+      },
+      "azure_job": {
+        "job_id": "62c9eb9c-021e-11f2-a21a-7d3e76f83e73",
+        "job_name": "as-ifpp-7q-qvm-state_compiled_7cz_t1t2-th20",
+        "provider_id": "rigetti",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "input_data_format": "rigetti.quil.v1",
+        "output_data_format": "rigetti.quil-results.v1",
+        "input_params": {
+          "skipQuilc": 0,
+          "shots": 8192
+        },
+        "creation_time_utc": "2026-12-27T17:53:13.9860585+00:00",
+        "begin_execution_time_utc": "2026-12-27T17:53:17.0447593+00:00",
+        "end_execution_time_utc": "2026-12-27T17:53:22.6833953+00:00",
+        "last_modified_time_utc": "2026-12-27T17:53:23.6656386+00:00",
+        "error_data": null,
+        "cost_estimate_raw": {
+          "currency_code": "KRW",
+          "estimated_total_local": 0,
+          "qpu_time_centiseconds_billed": 0.0,
+          "qpu_time_centiseconds_consumed": 0.0,
+          "unit_price_local_per_10ms": 27.615,
+          "estimated_cost_usd_at_0_02_per_10ms": 0.0,
+          "implied_qpu_ms_per_shot": null
+        }
+      },
+      "metrics": {
+        "total_shots": 8192,
+        "valid_shots": 8192,
+        "survival_rate": 1.0,
+        "survival_rate_ci95": {
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "boot_std": 0.0
+        },
+        "raw": {
+          "count": 8192.0,
+          "p_tri": 0.0362548828125,
+          "p_dup": 0.0,
+          "r3": 760.7938418982191,
+          "r2": 27.58249158249158,
+          "r3_over_max1_r2": 27.582491582491585,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.0324066162109375,
+              "ci95_high": 0.0407135009765625,
+              "boot_std": 0.002094625531941334
+            },
+            "p_dup": {
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "boot_std": 0.0
+            },
+            "r3": {
+              "ci95_low": 603.2898560288136,
+              "ci95_high": 952.2198647450135,
+              "boot_std": 88.45676907818779
+            },
+            "r2": {
+              "ci95_low": 24.56193199187211,
+              "ci95_high": 30.858005390835576,
+              "boot_std": 1.5915200644085883
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 24.56193199187211,
+              "ci95_high": 30.85800539083558,
+              "boot_std": 1.5915200644085885
+            }
+          },
+          "breaks_psd_ndpp_9x": 1,
+          "breaks_psd_ndpp_9x_ci95_low": 1
+        },
+        "postselected": {
+          "count": 8192.0,
+          "p_tri": 0.0362548828125,
+          "p_dup": 0.0,
+          "r3": 760.7938418982191,
+          "r2": 27.58249158249158,
+          "r3_over_max1_r2": 27.582491582491585,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.0324066162109375,
+              "ci95_high": 0.0407135009765625,
+              "boot_std": 0.002094625531941334
+            },
+            "p_dup": {
+              "ci95_low": 0.0,
+              "ci95_high": 0.0,
+              "boot_std": 0.0
+            },
+            "r3": {
+              "ci95_low": 603.2898560288136,
+              "ci95_high": 952.2198647450135,
+              "boot_std": 88.45676907818779
+            },
+            "r2": {
+              "ci95_low": 24.56193199187211,
+              "ci95_high": 30.858005390835576,
+              "boot_std": 1.5915200644085883
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 24.56193199187211,
+              "ci95_high": 30.85800539083558,
+              "boot_std": 1.5915200644085885
+            }
+          },
+          "breaks_psd_ndpp_9x": 1,
+          "breaks_psd_ndpp_9x_ci95_low": 1
+        },
+        "bootstrap_resamples": 500,
+        "bootstrap_seed": 20261227
+      },
+      "hamming_weight_histogram": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 8192,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      },
+      "raw_bitstring_histogram": {
+        "1110000": 3958,
+        "0110001": 3937,
+        "0001110": 297
+      },
+      "quil_program": "PRAGMA INITIAL_REWIRING \"PARTIAL\"\nDECLARE ro BIT[7]\nRY(0.4) 4\nH 3\nCZ 3 4\nH 3\nH 5\nCZ 4 5\nH 5\nX 0\nX 1\nX 2\nCNOT 3 0\nCNOT 4 1\nCNOT 5 2\nRY(pi/4) 6\nCNOT 0 6\nRY(-pi/4) 6\nCNOT 0 6\nCNOT 6 0\nMEASURE 0 ro[0]\nMEASURE 1 ro[1]\nMEASURE 2 ro[2]\nMEASURE 3 ro[3]\nMEASURE 4 ro[4]\nMEASURE 5 ro[5]\nMEASURE 6 ro[6]\n"
+    }
+  ],
+  "physical_qpu_runs": [
+    {
+      "label": "as-ifpp-7q-cepheus-job1-th15-s3072",
+      "variant": "state_compiled_7cz",
+      "target": "rigetti.qpu.cepheus-1-108q",
+      "is_physical_qpu": 1,
+      "theta": 0.15,
+      "shots": 3072,
+      "submitted_local_utc": "2026-12-27T17:48:57.748797+00:00",
+      "completed_local_utc": "2026-12-27T17:49:24.126553+00:00",
+      "wall_clock_seconds": 26.377630332950503,
+      "bit_order_convention": "ro[0..6] = (a0, b0, c0, a1, b1, c1, a0p); duplicate pair = (0, 6); triadic target = (3, 4, 5)",
+      "rewiring_pragma": "PARTIAL",
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 13,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "ideal": {
+        "p_tri": 0.02233175543719699,
+        "p_dup": 0.0,
+        "r3": 2005.184199593117,
+        "r2": 44.779283151845085,
+        "r3_over_max1_r2": 44.779283151845085
+      },
+      "azure_job": {
+        "job_id": "ca8da9a4-021d-11f2-8840-af60b1c09ae6",
+        "job_name": "as-ifpp-7q-cepheus-job1-th15-s3072",
+        "provider_id": "rigetti",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "input_data_format": "rigetti.quil.v1",
+        "output_data_format": "rigetti.quil-results.v1",
+        "input_params": {
+          "skipQuilc": 0,
+          "shots": 3072
+        },
+        "creation_time_utc": "2026-12-27T17:48:58.6052881+00:00",
+        "begin_execution_time_utc": "2026-12-27T17:49:16.433559+00:00",
+        "end_execution_time_utc": "2026-12-27T17:49:17.080973+00:00",
+        "last_modified_time_utc": "2026-12-27T17:49:20.5022131+00:00",
+        "error_data": null,
+        "cost_estimate_raw": {
+          "currency_code": "KRW",
+          "estimated_total_local": 1794.975,
+          "qpu_time_centiseconds_billed": 65.0,
+          "qpu_time_centiseconds_consumed": 65.0,
+          "unit_price_local_per_10ms": 27.615,
+          "estimated_cost_usd_at_0_02_per_10ms": 1.3,
+          "implied_qpu_ms_per_shot": 0.21158854166666666
+        }
+      },
+      "metrics": {
+        "total_shots": 3072,
+        "valid_shots": 1882,
+        "survival_rate": 0.6126302083333334,
+        "survival_rate_ci95": {
+          "ci95_low": 0.595703125,
+          "ci95_high": 0.6279296875,
+          "boot_std": 0.008813662140484279
+        },
+        "raw": {
+          "count": 3072.0,
+          "p_tri": 0.036783854166666664,
+          "p_dup": 0.06412760416666667,
+          "r3": 13.645259447909172,
+          "r2": 3.4310082241851965,
+          "r3_over_max1_r2": 3.977040728647533,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.0302734375,
+              "ci95_high": 0.043294270833333336,
+              "boot_std": 0.0034994498531966387
+            },
+            "p_dup": {
+              "ci95_low": 0.056469726562499996,
+              "ci95_high": 0.07291666666666667,
+              "boot_std": 0.00438485387964882
+            },
+            "r3": {
+              "ci95_low": 11.75067777285949,
+              "ci95_high": 15.621206936590141,
+              "boot_std": 1.0422701580555283
+            },
+            "r2": {
+              "ci95_low": 3.0889749784900644,
+              "ci95_high": 3.784751815855093,
+              "boot_std": 0.18469683103288284
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 3.5346660584709055,
+              "ci95_high": 4.388664357867008,
+              "boot_std": 0.22442544655211152
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "postselected": {
+          "count": 1882.0,
+          "p_tri": 0.036131774707757705,
+          "p_dup": 0.014346439957492029,
+          "r3": 60.09270287236389,
+          "r2": 7.567465770855601,
+          "r3_over_max1_r2": 7.940928270042194,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.02781884243842782,
+              "ci95_high": 0.04427586483260148,
+              "boot_std": 0.0043178779117472406
+            },
+            "p_dup": {
+              "ci95_low": 0.009637545188500603,
+              "ci95_high": 0.01946193380533993,
+              "boot_std": 0.0026407312938732433
+            },
+            "r3": {
+              "ci95_low": 47.536859493870445,
+              "ci95_high": 74.49296557062776,
+              "boot_std": 6.909179678583685
+            },
+            "r2": {
+              "ci95_low": 6.571759820187991,
+              "ci95_high": 8.520606891556291,
+              "boot_std": 0.5138817675578676
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 6.832249503624116,
+              "ci95_high": 9.21948206860707,
+              "boot_std": 0.6002364135665058
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "bootstrap_resamples": 500,
+        "bootstrap_seed": 20261227
+      },
+      "hamming_weight_histogram": {
+        "0": 4,
+        "1": 77,
+        "2": 520,
+        "3": 1882,
+        "4": 483,
+        "5": 91,
+        "6": 15,
+        "7": 0
+      },
+      "raw_bitstring_histogram": {
+        "1110000": 817,
+        "0110001": 724,
+        "1111000": 105,
+        "1100000": 102,
+        "0110000": 98,
+        "1010000": 95,
+        "0100001": 91,
+        "0110101": 77,
+        "0001110": 68,
+        "0111001": 68,
+        "0010001": 67,
+        "1100010": 50,
+        "0111000": 48,
+        "1110001": 48,
+        "0100011": 47,
+        "1110010": 36,
+        "1111001": 34,
+        "0010000": 30,
+        "0110011": 27,
+        "1000000": 19,
+        "0100000": 16,
+        "1010001": 16,
+        "1011000": 14,
+        "1000010": 13,
+        "0100010": 11,
+        "1000111": 10,
+        "1001110": 10,
+        "1011001": 10,
+        "1101000": 10,
+        "0011001": 9,
+        "0101011": 9,
+        "1110011": 9,
+        "1110100": 9,
+        "0000011": 8,
+        "0011100": 8,
+        "0101000": 8,
+        "1001111": 8,
+        "1101010": 8,
+        "0000001": 7,
+        "0100101": 7,
+        "0101110": 7,
+        "1010010": 7,
+        "0000111": 6,
+        "0011101": 6,
+        "0110100": 6,
+        "0111101": 6,
+        "1110101": 6,
+        "0001010": 5,
+        "0011110": 5,
+        "0100111": 5,
+        "0111010": 5,
+        "1000011": 5,
+        "1001010": 5,
+        "1010101": 5,
+        "1100001": 5,
+        "1100111": 5,
+        "1101001": 5,
+        "1111101": 5,
+        "0000000": 4,
+        "0000110": 4,
+        "0001011": 4,
+        "0001100": 4,
+        "0001111": 4,
+        "0010101": 4,
+        "0100100": 4,
+        "0101010": 4,
+        "0110111": 4,
+        "1001011": 4,
+        "1011100": 4,
+        "1101111": 4,
+        "0000010": 3,
+        "0000101": 3,
+        "0011000": 3,
+        "0101001": 3,
+        "0111011": 3,
+        "1000110": 3,
+        "1100100": 3,
+        "1100101": 3,
+        "1100110": 3,
+        "1101011": 3,
+        "1110110": 3,
+        "1110111": 3,
+        "0001000": 2,
+        "0010100": 2,
+        "0010110": 2,
+        "0010111": 2,
+        "0110010": 2,
+        "0111100": 2,
+        "1010011": 2,
+        "1100011": 2,
+        "1101110": 2,
+        "1111010": 2,
+        "1111100": 2,
+        "1111110": 2,
+        "0001101": 1,
+        "0100110": 1,
+        "0101100": 1,
+        "0101111": 1,
+        "0111110": 1,
+        "1000001": 1,
+        "1001000": 1,
+        "1001001": 1,
+        "1001100": 1,
+        "1001101": 1,
+        "1010111": 1,
+        "1011010": 1,
+        "1011110": 1,
+        "1111011": 1
+      },
+      "quil_program": "PRAGMA INITIAL_REWIRING \"PARTIAL\"\nDECLARE ro BIT[7]\nX 0\nX 1\nX 2\nH 3\nRY(0.3) 4\nH 5\nCNOT 4 1\nCZ 3 4\nCZ 4 5\nH 3\nH 5\nCNOT 3 0\nCNOT 5 2\nRY(pi/4) 6\nCNOT 0 6\nRY(-pi/4) 6\nCNOT 0 6\nCNOT 6 0\nMEASURE 0 ro[0]\nMEASURE 1 ro[1]\nMEASURE 2 ro[2]\nMEASURE 3 ro[3]\nMEASURE 4 ro[4]\nMEASURE 5 ro[5]\nMEASURE 6 ro[6]\n"
+    },
+    {
+      "label": "as-ifpp-7q-cepheus-job2-th20-s3072",
+      "variant": "state_compiled_7cz",
+      "target": "rigetti.qpu.cepheus-1-108q",
+      "is_physical_qpu": 1,
+      "theta": 0.2,
+      "shots": 3072,
+      "submitted_local_utc": "2026-12-27T17:50:13.539097+00:00",
+      "completed_local_utc": "2026-12-27T17:50:39.185091+00:00",
+      "wall_clock_seconds": 25.64587354194373,
+      "bit_order_convention": "ro[0..6] = (a0, b0, c0, a1, b1, c1, a0p); duplicate pair = (0, 6); triadic target = (3, 4, 5)",
+      "rewiring_pragma": "PARTIAL",
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 13,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "ideal": {
+        "p_tri": 0.039469502998557456,
+        "p_dup": 0.0,
+        "r3": 641.9137587684529,
+        "r2": 25.336017026526743,
+        "r3_over_max1_r2": 25.336017026526736
+      },
+      "azure_job": {
+        "job_id": "f7ba7eca-021d-11f2-a037-65732d8168ae",
+        "job_name": "as-ifpp-7q-cepheus-job2-th20-s3072",
+        "provider_id": "rigetti",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "input_data_format": "rigetti.quil.v1",
+        "output_data_format": "rigetti.quil-results.v1",
+        "input_params": {
+          "skipQuilc": 0,
+          "shots": 3072
+        },
+        "creation_time_utc": "2026-12-27T17:50:14.3891119+00:00",
+        "begin_execution_time_utc": "2026-12-27T17:50:35.9622615+00:00",
+        "end_execution_time_utc": "2026-12-27T17:50:36.6095225+00:00",
+        "last_modified_time_utc": "2026-12-27T17:50:37.6189706+00:00",
+        "error_data": null,
+        "cost_estimate_raw": {
+          "currency_code": "KRW",
+          "estimated_total_local": 1794.975,
+          "qpu_time_centiseconds_billed": 65.0,
+          "qpu_time_centiseconds_consumed": 65.0,
+          "unit_price_local_per_10ms": 27.615,
+          "estimated_cost_usd_at_0_02_per_10ms": 1.3,
+          "implied_qpu_ms_per_shot": 0.21158854166666666
+        }
+      },
+      "metrics": {
+        "total_shots": 3072,
+        "valid_shots": 1985,
+        "survival_rate": 0.6461588541666666,
+        "survival_rate_ci95": {
+          "ci95_low": 0.6290608723958333,
+          "ci95_high": 0.6613037109375001,
+          "boot_std": 0.008178811417552343
+        },
+        "raw": {
+          "count": 3072.0,
+          "p_tri": 0.043294270833333336,
+          "p_dup": 0.060221354166666664,
+          "r3": 14.173465550681353,
+          "r2": 3.756813417190776,
+          "r3_over_max1_r2": 3.7727360868722126,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.03628743489583333,
+              "ci95_high": 0.050455729166666664,
+              "boot_std": 0.00367652971028181
+            },
+            "p_dup": {
+              "ci95_low": 0.052408854166666664,
+              "ci95_high": 0.06918131510416665,
+              "boot_std": 0.004298872050122022
+            },
+            "r3": {
+              "ci95_low": 12.344607348379867,
+              "ci95_high": 16.32900669428565,
+              "boot_std": 1.0500249180610253
+            },
+            "r2": {
+              "ci95_low": 3.4249793626810154,
+              "ci95_high": 4.118521356877521,
+              "boot_std": 0.1855598100683855
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 3.4310578679221866,
+              "ci95_high": 4.1397475992121215,
+              "boot_std": 0.1857628330418416
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "postselected": {
+          "count": 1985.0,
+          "p_tri": 0.04584382871536524,
+          "p_dup": 0.008564231738035265,
+          "r3": 49.53603888496536,
+          "r2": 7.073011957378285,
+          "r3_over_max1_r2": 7.003528225806451,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.036827574336645456,
+              "ci95_high": 0.055435855299742806,
+              "boot_std": 0.004787029773425096
+            },
+            "p_dup": {
+              "ci95_low": 0.004599901144005895,
+              "ci95_high": 0.012646753381656911,
+              "boot_std": 0.0020697994129052367
+            },
+            "r3": {
+              "ci95_low": 41.88589620513079,
+              "ci95_high": 60.069475697639504,
+              "boot_std": 5.086495498724882
+            },
+            "r2": {
+              "ci95_low": 6.356577805287571,
+              "ci95_high": 8.049905700007756,
+              "boot_std": 0.46292345531119783
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 6.264661733615222,
+              "ci95_high": 7.95602494263405,
+              "boot_std": 0.4223261527476006
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "bootstrap_resamples": 500,
+        "bootstrap_seed": 20261227
+      },
+      "hamming_weight_histogram": {
+        "0": 1,
+        "1": 67,
+        "2": 471,
+        "3": 1985,
+        "4": 431,
+        "5": 96,
+        "6": 17,
+        "7": 4
+      },
+      "raw_bitstring_histogram": {
+        "1110000": 883,
+        "0110001": 725,
+        "1111000": 102,
+        "0110000": 99,
+        "1010000": 95,
+        "0001110": 91,
+        "0111001": 76,
+        "1100000": 75,
+        "0100001": 72,
+        "1110001": 57,
+        "0010001": 55,
+        "0110101": 49,
+        "1100010": 48,
+        "0100011": 47,
+        "0111000": 45,
+        "1111001": 35,
+        "0010000": 32,
+        "1110010": 28,
+        "0110011": 26,
+        "0100010": 17,
+        "1000000": 14,
+        "1011000": 14,
+        "1101000": 14,
+        "1000010": 12,
+        "1000111": 12,
+        "1010001": 11,
+        "0001010": 10,
+        "0111101": 10,
+        "0011100": 9,
+        "0101000": 9,
+        "0101010": 9,
+        "0110111": 9,
+        "1000110": 9,
+        "0000010": 8,
+        "0001100": 8,
+        "0101011": 8,
+        "0110010": 8,
+        "0011110": 7,
+        "0100000": 7,
+        "0100101": 7,
+        "1010010": 7,
+        "1011001": 7,
+        "1111101": 7,
+        "0000111": 6,
+        "0010011": 6,
+        "0011000": 6,
+        "0011001": 6,
+        "0100111": 6,
+        "0111011": 6,
+        "1001111": 6,
+        "1100011": 6,
+        "1110101": 6,
+        "1111010": 6,
+        "0000001": 5,
+        "0001011": 5,
+        "0001111": 5,
+        "0010101": 5,
+        "0101001": 5,
+        "1001110": 5,
+        "1101010": 5,
+        "1110100": 5,
+        "0100110": 4,
+        "0101110": 4,
+        "1010100": 4,
+        "1100110": 4,
+        "1111111": 4,
+        "0000011": 3,
+        "0000101": 3,
+        "0101111": 3,
+        "1000011": 3,
+        "1001010": 3,
+        "1011101": 3,
+        "1100001": 3,
+        "1101001": 3,
+        "1101011": 3,
+        "1110111": 3,
+        "1111011": 3,
+        "0000110": 2,
+        "0011010": 2,
+        "0011101": 2,
+        "0101100": 2,
+        "0111010": 2,
+        "0111100": 2,
+        "0111111": 2,
+        "1000001": 2,
+        "1001000": 2,
+        "1001011": 2,
+        "1010011": 2,
+        "1101100": 2,
+        "1101110": 2,
+        "1101111": 2,
+        "1110011": 2,
+        "0000000": 1,
+        "0000100": 1,
+        "0001101": 1,
+        "0010100": 1,
+        "0011011": 1,
+        "0101101": 1,
+        "0110100": 1,
+        "0111110": 1,
+        "1001100": 1,
+        "1010101": 1,
+        "1011100": 1,
+        "1011110": 1,
+        "1100100": 1,
+        "1100111": 1,
+        "1101101": 1,
+        "1111100": 1
+      },
+      "quil_program": "PRAGMA INITIAL_REWIRING \"PARTIAL\"\nDECLARE ro BIT[7]\nX 0\nX 1\nX 2\nH 3\nRY(0.4) 4\nH 5\nCNOT 4 1\nCZ 3 4\nCZ 4 5\nH 3\nH 5\nCNOT 3 0\nCNOT 5 2\nRY(pi/4) 6\nCNOT 0 6\nRY(-pi/4) 6\nCNOT 0 6\nCNOT 6 0\nMEASURE 0 ro[0]\nMEASURE 1 ro[1]\nMEASURE 2 ro[2]\nMEASURE 3 ro[3]\nMEASURE 4 ro[4]\nMEASURE 5 ro[5]\nMEASURE 6 ro[6]\n"
+    },
+    {
+      "label": "as-ifpp-7q-cepheus-job3-t1t2-th15-s2560",
+      "variant": "state_compiled_7cz_t1t2",
+      "target": "rigetti.qpu.cepheus-1-108q",
+      "is_physical_qpu": 1,
+      "theta": 0.15,
+      "shots": 2560,
+      "submitted_local_utc": "2026-12-27T17:52:03.605202+00:00",
+      "completed_local_utc": "2026-12-27T17:52:29.363610+00:00",
+      "wall_clock_seconds": 25.7582879581023,
+      "bit_order_convention": "ro[0..6] = (a0, b0, c0, a1, b1, c1, a0p); duplicate pair = (0, 6); triadic target = (3, 4, 5)",
+      "rewiring_pragma": "PARTIAL",
+      "gate_counts": {
+        "compiled_cz": 7,
+        "non_gaussian_interaction_cz": 2,
+        "cirq_cz_depth": 11,
+        "quil_gate_lines": 18,
+        "logical_swaps": 0
+      },
+      "ideal": {
+        "p_tri": 0.02233175543719699,
+        "p_dup": 0.0,
+        "r3": 2005.184199593117,
+        "r2": 44.779283151845085,
+        "r3_over_max1_r2": 44.779283151845085
+      },
+      "azure_job": {
+        "job_id": "395527b8-021e-11f2-86f0-e73ec29a402d",
+        "job_name": "as-ifpp-7q-cepheus-job3-t1t2-th15-s2560",
+        "provider_id": "rigetti",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "input_data_format": "rigetti.quil.v1",
+        "output_data_format": "rigetti.quil-results.v1",
+        "input_params": {
+          "skipQuilc": 0,
+          "shots": 2560
+        },
+        "creation_time_utc": "2026-12-27T17:52:04.4801762+00:00",
+        "begin_execution_time_utc": "2026-12-27T17:52:23.3269411+00:00",
+        "end_execution_time_utc": "2026-12-27T17:52:23.8676141+00:00",
+        "last_modified_time_utc": "2026-12-27T17:52:26.8917137+00:00",
+        "error_data": null,
+        "cost_estimate_raw": {
+          "currency_code": "KRW",
+          "estimated_total_local": 1491.21,
+          "qpu_time_centiseconds_billed": 54.0,
+          "qpu_time_centiseconds_consumed": 54.0,
+          "unit_price_local_per_10ms": 27.615,
+          "estimated_cost_usd_at_0_02_per_10ms": 1.08,
+          "implied_qpu_ms_per_shot": 0.2109375
+        }
+      },
+      "metrics": {
+        "total_shots": 2560,
+        "valid_shots": 1874,
+        "survival_rate": 0.73203125,
+        "survival_rate_ci95": {
+          "ci95_low": 0.7134667968749999,
+          "ci95_high": 0.747861328125,
+          "boot_std": 0.00832330359968324
+        },
+        "raw": {
+          "count": 2560.0,
+          "p_tri": 0.035546875,
+          "p_dup": 0.069140625,
+          "r3": 94.21357775439726,
+          "r2": 11.24286341677646,
+          "r3_over_max1_r2": 8.379856115107913,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.02890625,
+              "ci95_high": 0.0421875,
+              "boot_std": 0.0035067849796579613
+            },
+            "p_dup": {
+              "ci95_low": 0.059169921874999996,
+              "ci95_high": 0.07950195312499998,
+              "boot_std": 0.005064185856932453
+            },
+            "r3": {
+              "ci95_low": 78.23155049671378,
+              "ci95_high": 115.06558915022657,
+              "boot_std": 9.59403406879434
+            },
+            "r2": {
+              "ci95_low": 9.827928691080603,
+              "ci95_high": 12.75992022958315,
+              "boot_std": 0.7436272647065677
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 7.608367638905214,
+              "ci95_high": 9.482155889940223,
+              "boot_std": 0.4806330383538131
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "postselected": {
+          "count": 1874.0,
+          "p_tri": 0.033084311632870865,
+          "p_dup": 0.006937033084311633,
+          "r3": 179.23870581107423,
+          "r2": 14.661450924608818,
+          "r3_over_max1_r2": 12.225168350168351,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.02545184421197387,
+              "ci95_high": 0.04191208483795407,
+              "boot_std": 0.004137529409009854
+            },
+            "p_dup": {
+              "ci95_low": 0.0032017075773745998,
+              "ci95_high": 0.010566104078762305,
+              "boot_std": 0.0019117392862760777
+            },
+            "r3": {
+              "ci95_low": 138.57555428260477,
+              "ci95_high": 235.2311933566413,
+              "boot_std": 25.1221002098877
+            },
+            "r2": {
+              "ci95_low": 12.260945831570037,
+              "ci95_high": 17.573424682101656,
+              "boot_std": 1.2926900398376702
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 10.532911833499892,
+              "ci95_high": 14.060570269625389,
+              "boot_std": 0.9129162292099393
+            }
+          },
+          "breaks_psd_ndpp_9x": 1,
+          "breaks_psd_ndpp_9x_ci95_low": 1
+        },
+        "bootstrap_resamples": 500,
+        "bootstrap_seed": 20261227
+      },
+      "hamming_weight_histogram": {
+        "0": 3,
+        "1": 40,
+        "2": 389,
+        "3": 1874,
+        "4": 235,
+        "5": 17,
+        "6": 2,
+        "7": 0
+      },
+      "raw_bitstring_histogram": {
+        "0110001": 1097,
+        "1110000": 568,
+        "1110001": 124,
+        "0110000": 97,
+        "0100001": 82,
+        "0010001": 73,
+        "0001110": 62,
+        "1100000": 57,
+        "0111000": 41,
+        "0100011": 36,
+        "1010000": 35,
+        "1100010": 31,
+        "0100010": 19,
+        "0110011": 19,
+        "1110010": 19,
+        "1100011": 16,
+        "0111001": 12,
+        "0010000": 10,
+        "0100000": 10,
+        "0000001": 9,
+        "0011110": 9,
+        "1100001": 9,
+        "0011000": 8,
+        "1000000": 7,
+        "0001010": 6,
+        "0001111": 6,
+        "0101110": 6,
+        "1111001": 6,
+        "1111000": 5,
+        "0000010": 4,
+        "0000011": 4,
+        "0000111": 4,
+        "0011100": 4,
+        "1001110": 4,
+        "1001111": 4,
+        "1010001": 4,
+        "1110011": 4,
+        "0000000": 3,
+        "0010011": 3,
+        "0101000": 3,
+        "0110010": 3,
+        "1101010": 3,
+        "0100111": 2,
+        "0111010": 2,
+        "1000001": 2,
+        "1000110": 2,
+        "1010101": 2,
+        "1011000": 2,
+        "1111101": 2,
+        "0000110": 1,
+        "0001100": 1,
+        "0010101": 1,
+        "0011001": 1,
+        "0011101": 1,
+        "0101001": 1,
+        "0101010": 1,
+        "0101011": 1,
+        "0110101": 1,
+        "1000010": 1,
+        "1001010": 1,
+        "1001011": 1,
+        "1010010": 1,
+        "1010100": 1,
+        "1011001": 1,
+        "1011100": 1,
+        "1100111": 1,
+        "1101000": 1,
+        "1101011": 1,
+        "1111010": 1
+      },
+      "quil_program": "PRAGMA INITIAL_REWIRING \"PARTIAL\"\nDECLARE ro BIT[7]\nRY(0.3) 4\nH 3\nCZ 3 4\nH 3\nH 5\nCZ 4 5\nH 5\nX 0\nX 1\nX 2\nCNOT 3 0\nCNOT 4 1\nCNOT 5 2\nRY(pi/4) 6\nCNOT 0 6\nRY(-pi/4) 6\nCNOT 0 6\nCNOT 6 0\nMEASURE 0 ro[0]\nMEASURE 1 ro[1]\nMEASURE 2 ro[2]\nMEASURE 3 ro[3]\nMEASURE 4 ro[4]\nMEASURE 5 ro[5]\nMEASURE 6 ro[6]\n"
+    }
+  ],
+  "total_estimated_qpu_cost_usd": 0.18,
+  "workspace_cleanup_verified": true,
+  "total_qpu_billing_summary": {
+    "num_physical_qpu_jobs": 1,
+    "total_qpu_time_centiseconds_billed": 9.0,
+    "total_qpu_time_centiseconds_consumed": 9.0,
+    "total_estimated_cost_usd": 0.18,
+    "currency_code": "KRW",
+    "total_estimated_cost_local": 248.535,
+    "hard_budget_cap_usd": 5.0,
+    "within_budget": 1
+  },
+  "diagnostic_qpu_runs": [
+    {
+      "label": "as-ifpp-7q-cepheus-canary-th15-s256",
+      "target": "rigetti.qpu.cepheus-1-108q",
+      "is_physical_qpu": 1,
+      "theta": 0.15,
+      "shots": 256,
+      "submitted_local_utc": "2026-12-27T17:32:32.086122+00:00",
+      "completed_local_utc": "2026-12-27T17:33:27.043662+00:00",
+      "wall_clock_seconds": 54.95591845898889,
+      "bit_order_convention": "ro[0..6] = (a0, b0, c0, a1, b1, c1, a0p); duplicate pair = (0, 6); triadic target = (3, 4, 5)",
+      "rewiring_pragma": "PARTIAL",
+      "use_active_reset": 0,
+      "mode_to_quil_qubit": {
+        "0": 5,
+        "1": 6,
+        "2": 1,
+        "3": 4,
+        "4": 3,
+        "5": 0,
+        "6": 2
+      },
+      "gate_counts": {
+        "cz": 14,
+        "non_gaussian_interaction_cz": 2,
+        "givens_cz": 12,
+        "rx": 35,
+        "rz": 67,
+        "cirq_cz_depth": 15,
+        "logical_swaps": 0
+      },
+      "ideal": {
+        "p_tri": 0.02233175543719699,
+        "p_dup": 0.0,
+        "r3": 2005.184199593117,
+        "r2": 44.779283151845085,
+        "r3_over_max1_r2": 44.779283151845085
+      },
+      "azure_job": {
+        "job_id": "7f0d911c-021b-11f2-b227-37adebd25137",
+        "job_name": "as-ifpp-7q-cepheus-canary-th15-s256",
+        "provider_id": "rigetti",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "input_data_format": "rigetti.quil.v1",
+        "output_data_format": "rigetti.quil-results.v1",
+        "input_params": {
+          "skipQuilc": 0,
+          "shots": 256
+        },
+        "creation_time_utc": "2026-12-27T17:32:32.946195+00:00",
+        "begin_execution_time_utc": "2026-12-27T17:32:56.1803738+00:00",
+        "end_execution_time_utc": "2026-12-27T17:32:56.2667018+00:00",
+        "last_modified_time_utc": "2026-12-27T17:33:20.8666936+00:00",
+        "error_data": null,
+        "cost_estimate_raw": {
+          "currency_code": "KRW",
+          "estimated_total_local": 248.535,
+          "qpu_time_centiseconds_billed": 9.0,
+          "qpu_time_centiseconds_consumed": 9.0,
+          "unit_price_local_per_10ms": 27.615,
+          "estimated_cost_usd_at_0_02_per_10ms": 0.18,
+          "implied_qpu_ms_per_shot": 0.3515625
+        }
+      },
+      "metrics": {
+        "total_shots": 256,
+        "valid_shots": 84,
+        "survival_rate": 0.328125,
+        "survival_rate_ci95": {
+          "ci95_low": 0.26953125,
+          "ci95_high": 0.38671875,
+          "boot_std": 0.030087619240195273
+        },
+        "raw": {
+          "count": 256.0,
+          "p_tri": 0.078125,
+          "p_dup": 0.41015625,
+          "r3": 2.8505315169546077,
+          "r2": 1.8277919863597614,
+          "r3_over_max1_r2": 1.5595491928114527,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.044824218750000006,
+              "ci95_high": 0.109375,
+              "boot_std": 0.017213254851367446
+            },
+            "p_dup": {
+              "ci95_low": 0.35341796875,
+              "ci95_high": 0.4668945312499999,
+              "boot_std": 0.029529385688507388
+            },
+            "r3": {
+              "ci95_low": 2.032090999683576,
+              "ci95_high": 3.8236819005718736,
+              "boot_std": 0.4792123664310224
+            },
+            "r2": {
+              "ci95_low": 1.6388395574038646,
+              "ci95_high": 2.080746810270008,
+              "boot_std": 0.11591705196401332
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 1.1286348775522794,
+              "ci95_high": 1.9902243075276782,
+              "boot_std": 0.2284384018729328
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "postselected": {
+          "count": 84.0,
+          "p_tri": 0.08333333333333333,
+          "p_dup": 0.14285714285714285,
+          "r3": 8.842105263157896,
+          "r2": 2.526315789473684,
+          "r3_over_max1_r2": 3.5000000000000004,
+          "ci95": {
+            "p_tri": {
+              "ci95_low": 0.028768115942028986,
+              "ci95_high": 0.1455792682926829,
+              "boot_std": 0.03023075680916821
+            },
+            "p_dup": {
+              "ci95_low": 0.07794270833333333,
+              "ci95_high": 0.21696548632900042,
+              "boot_std": 0.03734627040755202
+            },
+            "r3": {
+              "ci95_low": 4.593030208427935,
+              "ci95_high": 15.452539150359874,
+              "boot_std": 2.6939619613301002
+            },
+            "r2": {
+              "ci95_low": 1.9557142857142857,
+              "ci95_high": 3.804454089506173,
+              "boot_std": 0.48465069931050675
+            },
+            "r3_over_max1_r2": {
+              "ci95_low": 2.171590909090909,
+              "ci95_high": 4.8225315126050425,
+              "boot_std": 0.640346023929653
+            }
+          },
+          "breaks_psd_ndpp_9x": 0,
+          "breaks_psd_ndpp_9x_ci95_low": 0
+        },
+        "bootstrap_resamples": 500,
+        "bootstrap_seed": 20261227
+      },
+      "hamming_weight_histogram": {
+        "0": 1,
+        "1": 3,
+        "2": 21,
+        "3": 84,
+        "4": 105,
+        "5": 33,
+        "6": 9,
+        "7": 0
+      },
+      "raw_bitstring_histogram": {
+        "1110001": 44,
+        "1110000": 27,
+        "1100111": 14,
+        "1100110": 13,
+        "0110001": 12,
+        "0001110": 7,
+        "0100111": 7,
+        "1100001": 7,
+        "1100011": 7,
+        "0110000": 6,
+        "1111001": 6,
+        "0110101": 5,
+        "1100000": 5,
+        "1100100": 5,
+        "1110011": 5,
+        "0100011": 4,
+        "1000111": 4,
+        "1100010": 4,
+        "1110100": 4,
+        "0001111": 3,
+        "0111001": 3,
+        "1010000": 3,
+        "1010001": 3,
+        "1101111": 3,
+        "1110111": 3,
+        "0000111": 2,
+        "0100100": 2,
+        "1011100": 2,
+        "1100101": 2,
+        "1101110": 2,
+        "1110010": 2,
+        "1111000": 2,
+        "1111101": 2,
+        "0000000": 1,
+        "0000011": 1,
+        "0000100": 1,
+        "0000101": 1,
+        "0001100": 1,
+        "0010000": 1,
+        "0010111": 1,
+        "0011001": 1,
+        "0011100": 1,
+        "0011101": 1,
+        "0011111": 1,
+        "0100001": 1,
+        "0100101": 1,
+        "0100110": 1,
+        "0101001": 1,
+        "0101110": 1,
+        "0110010": 1,
+        "0111000": 1,
+        "0111100": 1,
+        "0111101": 1,
+        "1000000": 1,
+        "1000100": 1,
+        "1000101": 1,
+        "1000110": 1,
+        "1001001": 1,
+        "1001110": 1,
+        "1001111": 1,
+        "1010010": 1,
+        "1011000": 1,
+        "1011001": 1,
+        "1101000": 1,
+        "1101100": 1,
+        "1110101": 1,
+        "1110110": 1,
+        "1111100": 1,
+        "1111110": 1
+      },
+      "quil_program": "DECLARE ro BIT[7]\nPRAGMA INITIAL_REWIRING \"PARTIAL\"\nRZ(0.7853981633974483) 5\nRX(1.570796326794896) 5\nRZ(-0.7853981633974483) 5\nRZ(2.356194490192345) 4\nRX(1.570796326794896) 4\nRZ(-2.356194490192345) 4\nRZ(0.7853981633974483) 6\nRX(1.570796326794896) 6\nRZ(-0.7853981633974483) 6\nRZ(2.356194490192345) 3\nRX(1.570796326794896) 3\nRZ(-2.356194490192345) 3\nRZ(0.7853981633974483) 1\nRX(1.570796326794896) 1\nRZ(-0.7853981633974483) 1\nRZ(2.356194490192345) 0\nRX(1.570796326794896) 0\nRZ(-2.356194490192345) 0\nCZ 5 4\nCZ 6 3\nCZ 1 0\nRZ(-0.7853981633974481) 4\nRX(0.7853981633974483) 4\nRZ(0.7853981633974481) 4\nRZ(-2.356194490192345) 5\nRX(0.7853981633974483) 5\nRZ(2.356194490192345) 5\nRZ(-0.7853981633974465) 3\nRX(0.1500000000000002) 3\nRZ(0.7853981633974468) 3\nRZ(-2.356194490192345) 6\nRX(0.1500000000000002) 6\nRZ(2.356194490192345) 6\nRZ(-0.7853981633974481) 0\nRX(0.7853981633974483) 0\nRZ(0.7853981633974481) 0\nRZ(-2.356194490192345) 1\nRX(0.7853981633974483) 1\nRZ(2.356194490192345) 1\nCZ 5 4\nCZ 6 3\nCZ 1 0\nRZ(-0.7853981633974481) 4\nRX(1.570796326794896) 4\nRZ(0.7853981633974483) 4\nRZ(0.7853981633974483) 5\nRX(1.570796326794896) 5\nRZ(0.7853981633974483) 5\nRZ(-0.7853981633974481) 3\nRX(1.570796326794896) 3\nRZ(0.7853981633974483) 3\nRZ(0.7853981633974483) 6\nRX(1.570796326794896) 6\nRZ(0.7853981633974483) 6\nRZ(-0.7853981633974481) 0\nRX(1.570796326794896) 0\nRZ(0.7853981633974483) 0\nRZ(0.7853981633974483) 1\nRX(1.570796326794896) 1\nRZ(0.7853981633974483) 1\nCZ 4 3\nRZ(-1.570796326794897) 5\nRX(1.570796326794897) 5\nRZ(1.570796326794897) 5\nRZ(1.570796326794897) 4\nRX(1.570796326794897) 4\nRZ(-1.570796326794897) 4\nCZ 3 0\nCZ 5 4\nRZ(-1.570796326794897) 4\nRX(0.7853981633974483) 4\nRZ(1.570796326794897) 4\nRZ(-1.570796326794897) 5\nRX(0.7853981633974483) 5\nRZ(1.570796326794897) 5\nCZ 5 4\nRZ(-1.570796326794897) 4\nRX(1.570796326794897) 4\nRZ(1.570796326794897) 4\nRX(1.570796326794897) 5\nRZ(-1.570796326794896) 5\nRZ(-3.141592653589793) 2\nRX(1.570796326794896) 2\nRZ(3.141592653589793) 2\nRZ(-1.570796326794897) 1\nRX(1.570796326794897) 1\nRZ(1.570796326794897) 1\nRZ(1.570796326794897) 0\nRX(1.570796326794897) 0\nRZ(-1.570796326794897) 0\nCZ 5 2\nCZ 1 0\nRZ(-3.141592653589793) 2\nRX(0.7853981633974483) 2\nRZ(3.141592653589793) 2\nRZ(-3.141592653589793) 5\nRX(0.7853981633974483) 5\nRZ(3.141592653589793) 5\nRZ(-1.570796326794897) 0\nRX(0.7853981633974483) 0\nRZ(1.570796326794897) 0\nRZ(-1.570796326794897) 1\nRX(0.7853981633974483) 1\nRZ(1.570796326794897) 1\nCZ 5 2\nCZ 1 0\nRX(1.570796326794896) 2\nRZ(-3.141592653589793) 5\nRX(1.570796326794896) 5\nRZ(3.141592653589793) 5\nRZ(-1.570796326794897) 0\nRX(1.570796326794897) 0\nRZ(1.570796326794897) 0\nRZ(1.570796326794897) 1\nRX(1.570796326794897) 1\nRZ(-1.570796326794897) 1\nMEASURE 5 ro[0]\nMEASURE 6 ro[1]\nMEASURE 1 ro[2]\nMEASURE 4 ro[3]\nMEASURE 3 ro[4]\nMEASURE 0 ro[5]\nMEASURE 2 ro[6]\n"
+    }
+  ],
+  "workspace_billing_ledger": {
+    "total_jobs_in_workspace": 22,
+    "total_centiseconds_billed": 217.0,
+    "total_estimated_cost_usd": 4.339999999999999,
+    "currency_code": "KRW",
+    "total_estimated_cost_local": 5992.454999999999,
+    "hard_budget_cap_usd": 5.0,
+    "within_hard_budget_cap": 1,
+    "jobs": [
+      {
+        "job_id": "8f0e842e-0219-11f2-b95f-33600b62a516",
+        "name": "qvm-quil-test-020",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 4096,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:18:46.5923899+00:00"
+      },
+      {
+        "job_id": "9e91c0dc-0219-11f2-b95f-33600b62a516",
+        "name": "as_ifpp_7q_theta_0.20",
+        "target": "rigetti.sim.qvm",
+        "status": "Failed",
+        "shots": 4096,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:19:08.8459058+00:00"
+      },
+      {
+        "job_id": "bebd0df8-0219-11f2-9ae9-e3f4b78d7438",
+        "name": "qvm-quil-verify-015",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:20:02.6525162+00:00"
+      },
+      {
+        "job_id": "471e6e20-021b-11f2-97bd-d50fdc438caa",
+        "name": "as-ifpp-7q-qvm-th15",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:31:01.927705+00:00"
+      },
+      {
+        "job_id": "5fd399b8-021b-11f2-97bd-d50fdc438caa",
+        "name": "as-ifpp-7q-qvm-th20",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:31:40.5193233+00:00"
+      },
+      {
+        "job_id": "7f0d911c-021b-11f2-b227-37adebd25137",
+        "name": "as-ifpp-7q-cepheus-canary-th15-s256",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 256,
+        "centiseconds_billed": 9.0,
+        "estimated_cost_usd": 0.18,
+        "estimated_cost_local": 248.535,
+        "creation_time_utc": "2026-12-27T17:32:32.946195+00:00"
+      },
+      {
+        "job_id": "333e485c-021c-11f2-b79b-d9dad6e3412e",
+        "name": "as-ifpp-7q-cepheus-probe-greedy-th15-s128",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Failed",
+        "shots": 128,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:37:36.2296264+00:00"
+      },
+      {
+        "job_id": "4c6acf76-021c-11f2-b960-83a7365511db",
+        "name": "diag-readout-1110000-s64",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 64,
+        "centiseconds_billed": 5.0,
+        "estimated_cost_usd": 0.1,
+        "estimated_cost_local": 138.075,
+        "creation_time_utc": "2026-12-27T17:38:17.4456678+00:00"
+      },
+      {
+        "job_id": "8c51e5a2-021c-11f2-a0bd-394992f8ae23",
+        "name": "qvm-rx90-greedy-check",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 512,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:40:06.7252483+00:00"
+      },
+      {
+        "job_id": "955309b0-021c-11f2-a0bd-394992f8ae23",
+        "name": "probe-rx90-greedy-th15-s128",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 128,
+        "centiseconds_billed": 5.0,
+        "estimated_cost_usd": 0.1,
+        "estimated_cost_local": 138.075,
+        "creation_time_utc": "2026-12-27T17:40:19.7695138+00:00"
+      },
+      {
+        "job_id": "d679c352-021c-11f2-88ce-1d09d98feb35",
+        "name": "qvm-7cz-th15-check",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 1024,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:42:10.2323212+00:00"
+      },
+      {
+        "job_id": "def51c7a-021c-11f2-88ce-1d09d98feb35",
+        "name": "probe-7cz-partial-th15-s128",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 128,
+        "centiseconds_billed": 9.0,
+        "estimated_cost_usd": 0.18,
+        "estimated_cost_local": 248.535,
+        "creation_time_utc": "2026-12-27T17:42:23.3104842+00:00"
+      },
+      {
+        "job_id": "2fb2bb18-021d-11f2-a85b-59b7943bd5ad",
+        "name": "qvm-clean7-reset-check",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 1024,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:44:41.7490089+00:00"
+      },
+      {
+        "job_id": "394322c6-021d-11f2-a85b-59b7943bd5ad",
+        "name": "probe-clean7-reset-th15-s128",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Failed",
+        "shots": 128,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:44:54.8250848+00:00"
+      },
+      {
+        "job_id": "578cabc6-021d-11f2-971a-2d1d049910e1",
+        "name": "probe-clean7-norst-th15-s128",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 128,
+        "centiseconds_billed": 5.0,
+        "estimated_cost_usd": 0.1,
+        "estimated_cost_local": 138.075,
+        "creation_time_utc": "2026-12-27T17:45:47.1512048+00:00"
+      },
+      {
+        "job_id": "a89e1108-021d-11f2-a382-f9fb84d435b4",
+        "name": "as-ifpp-7q-qvm-state_compiled_7cz-th15",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:48:04.2056614+00:00"
+      },
+      {
+        "job_id": "b247b966-021d-11f2-a382-f9fb84d435b4",
+        "name": "as-ifpp-7q-qvm-state_compiled_7cz-th20",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:48:17.8355977+00:00"
+      },
+      {
+        "job_id": "ca8da9a4-021d-11f2-8840-af60b1c09ae6",
+        "name": "as-ifpp-7q-cepheus-job1-th15-s3072",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 3072,
+        "centiseconds_billed": 65.0,
+        "estimated_cost_usd": 1.3,
+        "estimated_cost_local": 1794.975,
+        "creation_time_utc": "2026-12-27T17:48:58.6052881+00:00"
+      },
+      {
+        "job_id": "f7ba7eca-021d-11f2-a037-65732d8168ae",
+        "name": "as-ifpp-7q-cepheus-job2-th20-s3072",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 3072,
+        "centiseconds_billed": 65.0,
+        "estimated_cost_usd": 1.3,
+        "estimated_cost_local": 1794.975,
+        "creation_time_utc": "2026-12-27T17:50:14.3891119+00:00"
+      },
+      {
+        "job_id": "395527b8-021e-11f2-86f0-e73ec29a402d",
+        "name": "as-ifpp-7q-cepheus-job3-t1t2-th15-s2560",
+        "target": "rigetti.qpu.cepheus-1-108q",
+        "status": "Succeeded",
+        "shots": 2560,
+        "centiseconds_billed": 54.0,
+        "estimated_cost_usd": 1.08,
+        "estimated_cost_local": 1491.21,
+        "creation_time_utc": "2026-12-27T17:52:04.4801762+00:00"
+      },
+      {
+        "job_id": "59dd8d54-021e-11f2-a21a-7d3e76f83e73",
+        "name": "as-ifpp-7q-qvm-state_compiled_7cz_t1t2-th15",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:53:00.5005336+00:00"
+      },
+      {
+        "job_id": "62c9eb9c-021e-11f2-a21a-7d3e76f83e73",
+        "name": "as-ifpp-7q-qvm-state_compiled_7cz_t1t2-th20",
+        "target": "rigetti.sim.qvm",
+        "status": "Succeeded",
+        "shots": 8192,
+        "centiseconds_billed": 0.0,
+        "estimated_cost_usd": 0.0,
+        "estimated_cost_local": 0.0,
+        "creation_time_utc": "2026-12-27T17:53:13.9860585+00:00"
+      }
+    ]
+  },
+  "workspace_cleanup_utc": "2026-12-27T18:13:36.127138+00:00"
+}
